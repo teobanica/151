@@ -1,0 +1,5 @@
+Count tests 1045
+u 0 row minima 9 13 15 19 21 23
+u 1 row minima 11 13 17 19 21
+u 2 row minima 11 15 17 19
+Sparse union and one-omission bounds verified.

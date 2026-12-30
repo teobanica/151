@@ -1,0 +1,4 @@
+model 0 kernel 11 subsets 33554432 tight_nonempty 1023
+model 1 kernel 4 subsets 33554432 tight_nonempty 0
+model 2 kernel 3 subsets 33554432 tight_nonempty 0
+All GPU bins verified by independent generating functions.

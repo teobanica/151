@@ -1,0 +1,1228 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[titles]{tocloft}
+\usepackage{hyperref}
+
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\hypersetup{
+    colorlinks=true,
+    citecolor=citeblue,
+    linkcolor=linkred,
+    urlcolor=urlgreen,
+    pdftitle={Commuting families of Hadamard matrices 3: high dimensions},
+    pdfauthor={T. Banica and S. Pineda Montoya}
+}
+
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+
+\ifdefined\pdfinfoomitdate
+    \pdfinfoomitdate=1
+    \pdfsuppressptexinfo=15
+    \pdftrailerid{}
+\fi
+
+\setlength{\emergencystretch}{2em}
+
+\raggedbottom
+
+\title{Commuting families of Hadamard matrices\\3: high dimensions}
+\author{T. Banica and S. Pineda Montoya}
+\date{}
+
+\begin{document}
+\postdisplaypenalty=10000
+
+\maketitle
+
+\begin{abstract}
+How many parameters can a commuting family of complex Hadamard matrices of order $25$ have? A symmetric $5\times 5$ matrix of phases gives $15$. We prove that this is the maximum for $C^1$ families, including scalar multiples. In order $36$ we obtain the bounds $21$ and $23$. We first examine families through a given matrix. In order $p^2$, with $p$ an odd prime, interchange the $2$ Fourier indices and multiply the off-diagonal modes by a common phase different from $\pm1$. Every commuting family of maximal local dimension through this matrix lies in the standard symmetric family. At $p=5$ we give $3$ choices of common eigenbasis for which the local maxima drop to $11,4,3$ respectively. For the global estimates we compare $2$ ways of varying a matrix, by changing its eigenvalues and by changing the phases of its entries. A low rank condition on the difference gives an actual family of deformations.
+\end{abstract}
+
+\begingroup
+\color{linkred}
+\setlength{\cftbeforesecskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\tableofcontents
+\endgroup
+
+\addtolength{\abovedisplayskip}{1.0pt}
+\addtolength{\belowdisplayskip}{1.0pt}
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Consider the following matrices of order $25$, where $w=e^{2\pi i/5}$ and $Q$ is a symmetric $5\times 5$ matrix of phases,
+$$(H_Q)_{ia,jb}=w^{aj-ib}Q_{ij},\qquad i,a,j,b\in\mathbb Z_5.$$
+These are pairwise commuting complex Hadamard matrices \cite{comm1}. The entries with $a=b=0$ give back the $15$ parameters of $Q$. Could a smooth commuting family have $16$ independent parameters? At the matrix with all $Q_{ij}=1$ a first derivative test in a natural common eigenbasis leaves $17$ directions \cite{comm2}. Thus the linearized equations alone leave room for $2$ extra parameters.
+
+The choice of eigenbasis matters here. If all minors of the basis matrix are nonzero, Hopkins and Nicoara \cite{hn} give finiteness up to scalars. For the cyclic Fourier basis at order $25$, the circulant construction of Bj\"orck and Saffari \cite{bs} gives $5$ independent phases, as in \cite{comm1}.
+
+Write $d(N)$ for the maximum real dimension, counting scalars, of a $C^1$ submanifold of pairwise commuting complex Hadamard matrices of order $N$. By a complex Hadamard matrix we mean a matrix $H$ with unimodular entries and $HH^*=NI$. We work with the flat unitary $U=H/\sqrt N$, so that all entries have modulus $1/\sqrt N$ and all eigenvalues have modulus $1$.
+
+The general estimates of \cite{comm2} give the exact answer for square orders through $16$. Our first result settles the next case.
+
+\begin{samepage}
+\begin{theoremA}
+We have
+$$d(25)=15,$$
+with the maximum attained by the symmetric Fourier construction.
+\end{theoremA}
+\end{samepage}
+
+This bound holds wherever the family lies. What if we prescribe one member of the family? To see what this buys us, start with the orthonormal basis obtained by applying the Fourier transform on each of $p$ blocks of size $p$. Label the vectors $\xi_{ab}$ by the block $a$ and the frequency $b$. The ordinary interchange sends $\xi_{ab}$ to $\xi_{ba}$. We multiply the interchanged modes by a phase $\lambda$, leaving the diagonal modes alone. In the initial example this amounts to taking $Q_{aa}=1$ and $Q_{ab}=\lambda$ for $a\ne b$.
+
+\begin{samepage}
+\begin{theoremB}
+Let $p$ be an odd prime and $\lambda\in\mathbb T$ with $\lambda^2\ne1$. A commuting $C^1$ manifold of flat unitaries containing
+$$U_*\xi_{ab}=\lambda^{[a\ne b]}\xi_{ba}$$
+has dimension at most $p(p+1)/2$. In case of equality the entire manifold lies in the torus obtained by replacing $\lambda^{[a\ne b]}$ by arbitrary symmetric phases $Q_{ab}=Q_{ba}$.
+\end{theoremB}
+\end{samepage}
+
+The eigenvalues of $U_*$ are $1,\lambda,-\lambda$. We have considerable freedom to choose the basis inside each of these eigenspaces. We can ask for the largest commuting family through $U_*$ diagonal in a given one of these bases. At $p=5$ we give $3$ examples where this extra requirement brings the dimension down from $15$ to $11,4,3$. The calculation uses the symmetry between opposite Fourier coefficients of a real function.
+
+For the global estimate write $v_a$ for the columns of an arbitrary common unitary eigenbasis $V$. We must count the independent phases in
+$$U=\sum_a z_a v_av_a^*,\qquad |z_a|=1,\qquad |U_{ij}|=\frac1{\sqrt N}.$$
+Fix all but a few of the $z_a$. If we can still move in many independent directions, we have discovered a smaller deformation problem inside the original one. At order $25$ we show that among any $M\le14$ eigenvalues whose eigenvectors have more than $5$ nonzero coordinates, at most $\lfloor M/2\rfloor$ can vary independently with the others fixed. Conversely, when certain rows of a putative counterexample are too sparse, we can construct just such a forbidden deformation.
+
+At order $36$ the analogous symmetric table has $21$ independent entries. Here the argument leaves a gap of $2$.
+
+We will actually bound the number of algebraically independent eigenvalues. This is the largest number satisfying no polynomial relation over the field generated by the common eigenbasis and its conjugate. A smooth family of dimension $k$ has a point with at least $k$ such eigenvalues, since we can use $k$ eigenvalue arguments as local coordinates.
+\begin{samepage}
+\begin{theoremC}
+The unrestricted maximum satisfies
+$$21\le d(36)\le23,$$
+and if $23$ eigenvalues are algebraically independent, then the $36$ eigenvalues satisfy a nontrivial linear relation over the field of the eigenbasis and its conjugate.
+\end{theoremC}
+\end{samepage}
+We obtain further restrictions when there is just one linear relation. It remains open whether either of the $2$ extra dimensions can occur.
+
+The paper is organized as follows. Sections 1-2 concern the phased interchange and its eigenbases. Section 3 explains how a single row controls the number of moving phases. In Sections 4-6 we derive the global result at order $25$ from a bound on $7$ phases. Section 7 proves that bound independently. Sections 8-10 concern order $36$, and in Section 11 we examine the remaining possibilities. Section 12 describes the computational checks.
+
+\medskip
+\noindent\textit{Acknowledgments.} OpenAI ChatGPT and Codex assisted with the mathematical exploration, the proofs, the computer programs and the preparation of the manuscript. Anthropic Claude helped with the reports, sometimes leading to new theorems. We are very grateful to both.
+
+\section{Rigidity at a phased swap}
+
+The standard family can be described without solving any equations. Think of the $p^2$ coordinates as arrows between $p$ vertices, including one loop at each vertex. To each unordered pair attach one phase. Reverse each arrow and multiply by the phase of its pair. The resulting matrices commute, since the product of $2$ such operations fixes the arrows and multiplies them by the products of the phases.
+
+In the arrow basis the matrix has just one nonzero entry in each row and column. To obtain flat matrices we make a change of basis. Using the Fourier transform on each block spreads one nonzero entry over an entire block of size $p$ by $p$. There is exactly one arrow for each ordered pair of blocks.
+Let $p$ be an odd prime, let $w=e^{2\pi i/p}$, and let $\lambda\in\mathbb T\setminus\{1,-1\}$. Use indices in $\mathbb Z_p$, and set
+$$\xi_{st}(i,a)=p^{-\frac{1}{2}}\mathbf{1}_{\{i=s\}}w^{at},\qquad U_*\xi_{ab}=\lambda^{[a\ne b]}\xi_{ba}.$$
+The entries of $U_*$ are $p^{-1}w^{aj-ib}\lambda^{[i\ne j]}$ in row $(i,a)$ and column $(j,b)$, so $U_*$ is a flat unitary.
+
+With arbitrary symmetric phases $Q_{ab}$ the same computation gives $p^{-1}w^{aj-ib}Q_{ij}$, and the $p(p+1)/2$ parameters are recovered by taking $a=b=0$. In the particular case of $U_*$ the spectrum consists of $1,\lambda,-\lambda$. A priori there is considerable freedom to mix eigenvectors inside each of these $3$ spaces. We will see what flatness does to this freedom.
+\begin{samepage}
+\begin{theorem}\label{thm:reflect}
+Every $C^1$ manifold of pairwise commuting normalized Hadamard matrices of order $p^2$ containing $U_*$ has real dimension at most $p(p+1)/2$. In case of equality the entire family is contained in the standard torus $U_Q\xi_{ab}=Q_{ab}\xi_{ba}$ with $Q_{ab}=Q_{ba}\in \mathbb T$.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Write $\mathcal M$ for the manifold and express a tangent vector as $\mathrm i U_*X$. The matrices $X$ are Hermitian, commute with $U_*$, and commute with one another. Indeed all members of the family are simultaneously diagonalizable in a fixed orthonormal basis, and so are their derivatives. Write $X_{ab,cd}=\langle X\xi_{cd},\xi_{ab}\rangle$, with the inner product linear in its first variable. Since the $3$ eigenvalues $1,\lambda,-\lambda$ are distinct, we have
+$$X_{ab,cd}=0\ \text{if } [a=b]\ne[c=d], \qquad X_{ab,cd}=X_{ba,dc}.$$
+To use flatness, observe that an entry $h(t)$ of constant nonzero modulus satisfies $\operatorname{Re}(h^\prime(0)/h(0))=0$. Since the tangent matrix is $\mathrm i U_*X$, this says that each entry of $U_*X$ divided by the corresponding entry of $U_*$ is real. In block $(b,c)$ we obtain
+$$\frac{(U_*X)_{bu,cv}}{(U_*)_{bu,cv}} =\sum_{a,d}\lambda^{[a\ne b]-[b\ne c]} X_{ab,cd}\,w^{u(a-c)-v(d-b)}$$
+by expanding in the block Fourier bases. The frequency is $(a-c,b-d)$. To reverse it in the same block we have to replace $a,d$ by $2c-a,2b-d$ respectively. The $2$ coefficients are conjugate, so
+$$X_{ab,cd}=\lambda^{2[b\ne c]-[a\ne b]-[2c-a\ne b]} \overline{X_{2c-a,b\,;\,c,2b-d}}.$$
+This reflection pairs opposite frequencies inside one physical block. Commutation with the swap lets us perform the same operation on a second block. By alternating the $2$ we can translate the indices.
+
+Nonzero entries therefore propagate under $R(a,b,c,d)=(2c-a,b,c,2b-d)$ and its conjugate by $S(a,b,c,d)=(b,a,d,c)$. Put $\delta=a-c$, $\varepsilon=b-d$, $h=a-b$. The product $R(SRS)$ leaves $\delta,\varepsilon$ fixed, translates $(a,c)$ by $2\delta$, and translates $(b,d)$ by $-2\varepsilon$. If $\delta+\varepsilon\ne0$, iteration runs $h$ through all residues. Taking $h=0$ forces $\delta=\varepsilon$ because the $2$ pairs must be simultaneously diagonal or simultaneously off the diagonal. Thus $\delta=\varepsilon\ne0$. Taking $h=\delta$ now gives $a=b+\delta,\ c=b,\ d=b-\delta$. The reflection identity becomes
+$$X_{ab,bd}=\lambda^{-2}\overline{X_{db,ba}} =\lambda^{-2}X_{ab,bd},$$
+by the simultaneous swap and Hermitian symmetry. This is impossible.
+
+Hence $a+b=c+d$ whenever $X_{ab,cd}\ne0$. In geometric terms the $2$ pairs have the same midpoint, since $2$ is invertible modulo $p$. For $2$ ordered pairs with this common sum, their underlying edges either coincide or are disjoint. For a reversed pair write $t_{a,b}=X_{ab,ba}$, $a\ne b$. This number is real and symmetric in $a,b$ by the $2$ symmetries. From the reflection identity,
+$$t_{a,b}=\lambda^{-2}t_{b,2b-a}.$$
+If a value is nonzero, $\lambda^{-2}$ must be real and hence equal to $-1$. Iterating this translation by $b-a$ through $p$ steps gives a sign change at the original pair, impossible for odd $p$. For distinct disjoint edges the exponent in the reflection identity is zero, and Hermitian symmetry gives
+$$X_{ab,cd}=X_{a-\delta,b-\delta\,;\,c-\delta,d-\delta}.$$
+Since $\delta\ne0$, the entry is invariant under every simultaneous translation. In particular a single nonzero coupling of distinct edges requires all $p$ translates.
+
+\smallskip
+\noindent\emph{Dimension and equality.} Choose representatives of the $n=(p-1)/2$ nonzero residues modulo sign. At midpoint $s$ use the signed modes
+$$2^{-\frac{1}{2}}\bigl(\xi_{s+t,s-t}\ \pm\ \xi_{s-t,s+t}\bigr)$$
+indexed by these representatives $t$. On the $p$ loop modes $\xi_{ss}$, the matrix $X$ is diagonal. On each midpoint and sign its block has the form
+$$D_s(X)+A^\pm(X).$$
+Here $D_s$ is real diagonal and the same for both signs, because the reversed-pair coefficient vanishes. The matrices $A^\pm$ are Hermitian with diagonal zero and independent of $s$ by translation invariance. Distinct midpoints and distinct signs do not couple.
+
+The same off-diagonal matrices must therefore work at all $p$ midpoints. A gain of one off-diagonal parameter can cost a diagonal parameter at every midpoint. To count the loss, on the $n$ representatives join $2$ vertices whenever some entry of $A^+(X)$ or $A^-(X)$ between them is nonzero for some $X$ in the real tangent space. Let $c_0$ be the number of connected components. In the joint kernel of the $2$ maps $X\to A^\pm(X)$, commutation with all other tangents forces each $D_s(X)$ to be constant on each component. The kernel thus has dimension at most $p+pc_0$. For each sign separately fix one midpoint. On a component of size $b$ the resulting block matrices are commuting Hermitian matrices. Their span, enlarged by the identity of this component, has dimension at most $b$ by simultaneous diagonalization. Projection onto the off-diagonal entries kills that identity, so its image has dimension at most $b-1$. Summing over the components gives $\dim\operatorname{im}A^\pm\le n-c_0$. Consequently
+$$\dim_{\mathbb R} \mathcal M \le p+pc_0+2(n-c_0) =\frac{p(p+1)}2-(p-2)(n-c_0).$$
+Equality at $p(p+1)/2$ requires $c_0=n$. Then the $X$'s span all diagonal matrices with real entries constant on each unordered pair. Every member $U$ of the family commutes with these $X$'s and with $U_*$. Hence it acts separately on each loop and on each $2$-dimensional edge space, with edge block $\left(\begin{smallmatrix}\alpha&\beta\\\beta&\alpha\end{smallmatrix}\right)$. The physical off-diagonal block corresponding to this edge has all entries of modulus $|\beta|/p$. Flatness forces $|\beta|=1$, and unitarity gives $\alpha=0$. This proves the claimed containment. The standard torus itself attains the bound.
+\end{proof}
+
+For $p=3$ there is only one possible length of a nonloop edge up to sign. At $p=5$ there are $2$, and a coupling between them would have to occur at all $5$ midpoints. We use this observation next. The result above applies to families through $U_*$, whereas a global bound must also control families avoiding this point.
+
+The dimension count in the proof gives a little more information below the maximum. Write $\mathcal M$ for the commuting manifold through $U_*$. Call a tangent diagonal when $X$ is diagonal in the ordered pair basis.
+
+\begin{samepage}
+\begin{corollary}\label{cor:gap}
+If
+$$\dim_{\mathbb R}\mathcal M>\frac{p(p+1)}2-(p-2),$$
+then all tangents are diagonal, with equal entries on the $2$ orientations of each edge. If in addition the diagonal functions on the tangent space separate the unordered pairs, including loops, the entire manifold lies in the standard torus.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+A single coupling of different lengths gives $c_0\le n-1$ in the proof of Theorem~\ref{thm:reflect}, contradicting the strict inequality. Thus the diagonal entries are linear functions of the tangent vector, one per unordered pair. Under the separation hypothesis a generic tangent distinguishes all pairs, since it suffices to avoid finitely many proper hyperplanes. Every member of the manifold commutes with the corresponding $X$, hence preserves each loop and each edge space. The last block computation in the proof applies unchanged.
+\end{proof}
+
+In order $25$ a single coupling therefore brings the dimension down to at most $12$. A drop from $15$ to $14$ or $13$ can only occur with diagonal tangents. For example, fixing a single phase on the standard torus gives a family of dimension $14$ through the point in question.
+
+\section{The same matrix in 3 eigenbases}\label{sec:local25}
+One often starts the local analysis of a complex Hadamard matrix by computing its defect, as in Tadej and \.Zyczkowski \cite{defect}, and asking which infinitesimal directions survive the higher order equations, as in Barros e S\'a and Bengtsson \cite{higher}. For instance, at the undeformed product $F_5\otimes F_5$ the undephased defect is $25+24\cdot5=145$ by \cite{fourdef}. Nicoara and White \cite{nw} realize independent Fourier directions by separate analytic deformations. We have the extra restriction that one orthonormal basis must diagonalize every member of the family. We can therefore start with the spectral parameters of this basis and test flatness to first order.
+
+Why should choosing the eigenbasis make any difference? Suppose $u,v$ are eigenvectors with the same eigenvalue at the initial point. A deformation diagonal in $u,v$ can give them different eigenvalues $x,y$. In the basis $(u+v)/\sqrt2,(u-v)/\sqrt2$ its matrix on this plane is
+$$\frac12\begin{pmatrix}x+y&x-y\\ x-y&x+y\end{pmatrix}.$$
+For this second basis to remain an eigenbasis too we must have $x=y$. The calculation below determines exactly which such identifications flatness forces.
+
+We use a different phase on the off-diagonal blocks. Write $w=e^{2\pi i/5}$ and use indices in $\mathbb Z_5$. In the basis $\xi_{st}(i,a)=5^{-1/2}\mathbf{1}_{\{i=s\}}w^{at}$, set
+$$U_*\xi_{ij}=w^{[i\ne j]}\xi_{ji}.$$
+Thus $(U_*)_{ia,jb}=w^{aj-ib+[i\ne j]}/5$. There are $3$ eigenvalues $1,w,-w$. Mix the $5$ diagonal modes by the normalized Fourier matrix of order $5$. In the other $2$ lists start with the normalized sums and differences of the $2$ modes corresponding to each unordered pair $i<j$, in lexicographic order numbered $0$ through $9$. We test the following bases.
+\begin{enumerate}
+\item[(I)] Leave both lists unchanged.
+\item[(II)] Use the rotation $(u,v)\to((3u+4v)/5,(-4u+3v)/5)$ on the pairs
+$$\begin{array}{ll}
++ &: (0,5),(1,6),(2,7),(3,8),(4,9),\\
+- &: (0,8),(1,7),(2,6),(3,5),(4,9).
+\end{array}$$
+Here $+$ and $-$ refer to the sums and differences respectively.
+\item[(III)] In each list transform separately the $5$ pairs $\{i,i+d\}$ for each $d=1,2$, in increasing order of $i$, by the normalized Fourier matrix of order $5$. For differences the signs still refer to the original lexicographic orientation.
+\end{enumerate}
+Every resulting eigenvector has more than $5$ nonzero coordinates. Indeed a mixed diagonal mode meets every block. For the other modes each included edge contributes a nonzero Fourier coefficient on each of its $2$ endpoint blocks. In (I) each endpoint has $5$ nonzero sites, in (II) the unequal coefficients prevent cancellation, and in (III) the $2$ distinct characters on each block can cancel at only one coordinate, if at all.
+
+\begin{samepage}
+\begin{proposition}\label{prop:three25}
+For the bases (I), (II) and (III) the largest local dimensions through $U_*$ are respectively $11,4,3$. More precisely, with only a subset $J$ of the spectral coordinates allowed to vary, the largest dimension equals the number of parts contained entirely in $J$ in a partition with sizes
+$$(5,2,2,2,2,2,2,2,2,2,2),\qquad (5,8,8,4),\qquad(5,10,10),$$
+respectively. In particular the bound $\lfloor |J|/2\rfloor$ holds in all $3$ tests.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Take $p=5$, $\lambda=w$ in the proof of Theorem~\ref{thm:reflect}. With a fixed eigenbasis, a possible coupling of $2$ distinct edges requires some mixed eigenvector containing both edges. Basis (I) has none. In (III) only edges of the same length modulo sign are mixed, and the length and midpoint specify the edge. In (II) the only mixed pairs of disjoint edges with equal sum are $01/24$ and $04/13$, where $ab$ denotes the unordered edge $\{a,b\}$. These cannot contain a translation orbit of size $5$. Thus all $3$ tests give $X$ diagonal in the original mode basis. Its values agree on opposite orientations, and must be constant across each mixed eigenvector's support because this vector is also an eigenvector of $X$. Conversely, these identifications give actual phase tori through $U_*$ by varying the corresponding entries of $Q$. The resulting group sizes in the fixed eigenbasis are
+$$(5,\underbrace{2,\ldots,2}_{10}),\qquad (5,8,8,4),\qquad (5,10,10).$$
+With only coordinates in $J$ free, the tangent and local dimensions both equal the number of groups entirely in $J$.
+\end{proof}
+
+For example, without mixing the $5$ diagonal modes we could change their phases independently. After the Fourier change they contribute just one parameter. This accounts for the drop from $15$ to $11$ in (I). A rotation between $2$ edges forces equality of their phase velocities. Taking the connected components of these identifications gives the further drops in (II) and (III).
+
+There is an independent way to check all these dimensions. The program \texttt{phase25.py} computes the ranks of the flatness equations in these bases. The ranks are $14,21,22$, respectively. We describe the computational check at the end.
+For a separate check the program \texttt{subsets25.cu} enumerated all subsets of the $25$ coordinates in each basis. If $K_*$ is a matrix whose columns are a kernel basis, the dimension with $J$ free is its column count minus the rank of its rows outside $J$. The CPU program \texttt{check25.py} uses the generating polynomial
+$$\prod_{b}\big((1+X)^b+(Y-1)X^b\big),$$
+with one factor per part of size $b$. The coefficient of $X^mY^u$ counts subsets of size $m$ giving dimension $u$. All $3\cdot2^{25}=100663296$ cases agree. Equality $2u=m>0$ occurs $1023$ times in (I) and never in (II) or (III). This tests restricted tangent spaces at one point. The global argument at order $25$ is independent of this calculation.
+
+\section{Spectral coordinates and a single row}\label{sec:row}
+
+The preceding example starts with the matrix and varies the eigenbasis. For the global problem we reverse the order. We allow an arbitrary unitary basis, fix it, and bound the dimension of the set of allowable eigenvalues. In this way we never need a list of the possible matrices.
+
+For concreteness take $N=25$, and write $U=H/5$, where $H$ is a complex Hadamard matrix. Let $V=(v_1,\ldots,v_{25})$ be the common unitary eigenbasis, with $Uv_a=z_a v_a$. A minimal column is one supported on exactly $5$ sites, the minimum allowed by flatness. The general definitions below use the corresponding normalization $1/\sqrt N$ when the order varies.
+
+To see what conditioning means, take the symmetric family before any mixing. Fixing one of the $2$ eigenvalues on an edge automatically fixes the other. Leaving just one edge free gives one parameter on $2$ labels. This elementary example explains the factor one half that will recur below. A loop behaves differently, since its single phase is free. Its eigenvector has minimum support.
+\smallskip
+\noindent\textit{Counting independent phases.} Let $K$ consist of the complex numbers algebraic over the field generated by the entries of $V$ and their conjugates. This is a countable field. When we fix some eigenvalues we adjoin them and again take the algebraic closure inside $\mathbb C$. These fields are stable under conjugation since $\bar z_a=1/z_a$. Write
+$$P_a=v_av_a^*,\quad U=\sum_a z_a P_a,\quad p_{ia}=|V_{ia}|^2,\quad T_a=\{i:p_{ia}>0\}.$$
+In row $i$ the coefficient of $z_a$ is the row vector $V_{ia}v_a^*$. We say that row $i$ sees $a$ if this vector is nonzero, that is, if $i\in T_a$. We use site for a coordinate index and cell for an entry position $(i,j)$.
+
+Suppose $M$ columns of $V$ are supported on the same set of $q$ coordinates, and let $P$ denote the coordinate projection onto this set. On the span of these columns $PUP$ agrees with $U$, hence preserves norms. On the other hand $PUP$ has just $q^2$ nonzero entries, each of modulus $1/5$. Thus
+$$M\le \|PUP\|_{\rm HS}^2=\frac{q^2}{25}.$$
+Taking $M=1$ gives the minimum support size $5$. At equality the one eigenvector accounts for the whole Hilbert-Schmidt norm of this square, so $PUP=z_aP_a$. Different minimal columns give disjoint squares \cite{comm2}, each carrying a free phase. We call the remaining columns and their indices residual.
+
+Given a set $J$ of eigenvalue indices, fix all phases outside $J$. Let $d_J$ be the largest size of an algebraically independent sublist in $J$ over this enlarged field. We call $d_J$ the conditional degree and $|J|-d_J$ the deficit or cost. For instance a free pair $z,-z$ has degree $1$ and deficit $1$. A uniform upper bound for $d_J$ bounds the dimension of a manifold with those exterior values fixed. Indeed, a manifold of dimension $k$ projects onto an open set in some $k$ spectral coordinates, where we can choose values algebraically independent over the countable field. For a row of a matrix the word degree will simply count nonzero entries.
+
+We use $2$ ways of grouping eigenvalues and entries \cite{comm2}. The first sorts them by size after allowing complex values, while the second looks at how the phases change together.
+\begin{enumerate}
+\item The first observation is that $U_{ij}(U^{-1})_{ji}=1/25$, since $U^{-1}=U^*$. These equations still make sense if the eigenvalues leave the circle. Using field embeddings we can give a maximal independent list of eigenvalues magnitudes comparable to distinct powers of $n$, keeping the eigenbasis and the fixed phases unchanged. The reciprocal equations are preserved. For example, growth of $U_{ij}$ like $n^2$ forces $(U^{-1})_{ji}$ to decay like $n^{-2}$. Passing to a subsequence, we can order all eigenvalues and entries by size. $2$ belong to the same level if their ratio has finite nonzero limit.
+\item The number of cells at level $B$ in row $i$ or column $i$ is $25\sum_{a\in B} p_{ia}$. Summing over $i$ we find $25|B|$ cells in all. At the largest level the leading matrix is a sum of the $P_a$ on that level with nonzero coefficients. At the opposite end use the inverse adjoint. The $2$ supports are disjoint when the levels differ. For an initial or final segment, the number of levels visible in row $i$ is bounded by the sum of the segment's projection diagonals over the cells it occupies in that row, by the row estimate for ordered levels in \cite{comm2}.
+\item The second grouping uses logarithmic derivatives, which on the circle are phase velocities times $i$. We take the formal logarithmic derivatives of the eigenvalues and entries with respect to the independent phases, adding the constant vector to their span. Form all entrywise products of $2$ vectors in this space and take their span. Split the coordinates into the smallest groups such that keeping one group and setting the others to zero preserves this last space. This gives the product partition of \cite{comm2}. Fixed terms may be grouped as label zero before multiplying all coordinates by an independent unit scalar. If $a$ alone forms the spectral side of a part, write $E_a$ for its cells and $Y_a$ for $U/z_a$ on $E_a$ and zero elsewhere. Such masks have disjoint supports, nonzero entries of modulus $1/5$, and $25p_{ia}$ cells in row and column $i$. Changing $z_a$ by $\delta$ in the spectral sum changes the matrix by $\delta P_a$. Changing only its assigned entries in the same proportion changes it by $\delta Y_a$. We compare the $2$ by writing
+$$D_a=P_a-Y_a,\qquad e_{ia}=\frac{\|D_a(i,\cdot)\|_2^2}{p_{ia}}\quad (i\in T_a).$$
+Thus $e_{ia}$ is the squared relative error on row $i$. A part is internal if its assigned cells are linear combinations of its own spectral coordinates over the base field. The dependence of different parts is measured by the sum of their separate degrees minus the degree of their union. In particular, if there are $n$ labels, of joint degree $d$ and linear span of dimension $D$, the number $h$ of parts and the sum $d+t$ of their individual degrees satisfy
+$$2(d+t)-h\le 2D-d,\qquad h\ge n-3(n-d)+2(n-D)+2t.$$
+This is the product inequality of Mirandola and Z\'emor \cite{mz} applied to the spaces of logarithmic derivatives. The estimates in \cite{comm2} for internal parts and for dependence between parts control these $2$ quantities. When each nonempty subset of a list has degree strictly greater than half its size over the same base, we say the list has the strict half property. On such a list, $r$ independent complex affine equations give a deficit of at least $2r$ by the differential argument of \cite{comm2}. Indeed one can also differentiate the conjugate equations, using $\bar z_a=z_a^{-1}$. The strict half property ensures that these $2$ sets of differential equations are independent of each other.
+\end{enumerate}
+
+In the symmetric example the $2$ partitions can be seen directly. Keep all the $Q_{ij}$, $i\le j$, algebraically independent. Each loop has a single eigenvalue and occupies a square of $25$ cells. Each edge has $2$ opposite eigenvalues and occupies $2$ rectangles with $50$ cells in all. Both eigenvalues on an edge have the same logarithmic derivative. In fact the logarithmic derivatives of the independent parameters can be prescribed arbitrarily, so the resulting parts are exactly the loops and edges.
+
+For the ordered partition, on the other hand, we are free to choose rates of growth. Giving $2$ independent phases the same rate can put their cells at the same level. Their logarithmic derivatives still distinguish the $2$ parts. This is why we use one partition to count parameters and the other to study the extreme terms.
+
+\subsection*{2 orthonormal systems}
+
+What can we learn from just one row? In row $i$ a singleton label $a$ contributes the row of a rank-one projection. It also labels a set $G_a$ of entries on which the phase can be read directly. Divide both vectors by $\sqrt{p_a}$, where $p_a=p_{ia}>0$, and write them as columns
+$$F_a=\left(\frac{V_{ia}\overline{V_{ja}}}{\sqrt{p_a}}\right)_j,\qquad Y_a=\left(\frac{\mathbf{1}_{j\in G_a}U_{ij}}{z_a\sqrt{p_a}}\right)_j.$$
+The first columns are orthonormal by unitarity, the second by the disjointness and sizes of the groups. We use $Y_a$ here for the normalized column of the row calculation. The difference of the $2$ systems is exactly the list of normalized discrepancy rows. A small rank for this difference will bound the number of groups.
+
+Write $d=\sqrt N$, let $T$ be a unitary with all entries of modulus $1/d$, and let $F,Y$ be $N$-by-$k$ isometries. Suppose
+$$TF=FZ,\qquad Z=\operatorname{diag}(z_1,\ldots,z_k),\qquad |z_a|=1.$$
+The column $Y_a$ is supported on $G_a$, where the $G_a$ are disjoint, and $|G_a|=Np_a>0$. Put $P=\sum_a p_a\le1$ and $r=\operatorname{rank}(F-Y)$. In the preceding construction take $T=U^t$. In particular $p_a=|V_{ia}|^2$ and $(F_a)_i=\sqrt{p_a}$. The basic estimate, valid even when one group contains $i$, is
+$$|Y_a^*TY_a|\le d^{-1}\|Y_a\|_1^2\le \frac{|G_a|}{d}=d p_a.$$
+We recall the trace bound from \cite{comm2} to compare it with the rank-one estimate below. One has $k\le dP+4r$. Indeed, write
+$$B=FZF^*-YZY^*=(F-Y)ZF^*+YZ(F-Y)^* .$$
+Thus $\operatorname{rank} B\le 2r$ and $\|B\|_{\rm op}\le2$. Pairing with $T$ gives
+$$\left|k-\operatorname{tr}(Z^*Y^*TY)\right| =|\operatorname{tr}(B^*T)|\le \|B\|_1\le 4r ,$$
+where the matrix norm $\|\cdot\|_1$ is the trace norm. The basic estimate bounds the second trace by $dP$ in modulus.
+
+For rows coming from the matrix itself, equality at a positive rank is impossible. The position of the diagonal cell is the decisive extra information.
+
+\begin{samepage}
+\begin{lemma}\label{lem:stricttrace}
+Let $N=d^2$ with $d>1$ an integer, and use the preceding row construction with $T=U^t$, allowing $i$ in one of the groups. Then
+$$k\le d+4r-1$$
+whenever $r=\operatorname{rank}(F-Y)>0$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Suppose $k=d+4r$. Set $D=F-Y$ and $B=FZF^*-YZY^*=DZF^*+YZD^*$. Then
+$$4r\le k-dP\le\operatorname{Re}\left(\operatorname{tr}(T^*B)\right)\le\|B\|_1\le 2\|D\|_1\le4r.$$
+Thus $P=1$, $\bar z_aY_a^*TY_a=dp_a$ for each $a$, and all nonzero singular values of $D$ equal $2$. For a unit vector $u$ in the range of $D^*$ we have $\|Fu-Yu\|=2$. Equality in the triangle inequality for $2$ unit vectors forces $Fu=-Yu$. On the orthogonal complement we have $Du=0$, so $Fu=Yu$. Hence $F=YW$ with $W=I-2Q$ for the rank $r$ projection $Q$ onto that range.
+
+Now $Y^*TY=WZW$. Taking the trace after multiplication by $Z^*$ gives
+$$d=\operatorname{tr}(WZWZ^*)=k-4r+4\|QZQ\|_{\rm HS}^2.$$
+Thus $QZQ=0$ and comparison of diagonals gives $dp_a=1-4Q_{aa}=2W_{aa}-1$. Since $P=1$, some $G_b$ contains $i$. Row $i$ of $F=YW$ gives $\sqrt{p_a}=(Y_b)_iW_{ba}$, with $|(Y_b)_i|=1/(d\sqrt{p_b})$. Hence $|W_{bb}|=dp_b=2W_{bb}-1$, forcing $W_{bb}=1$ although every other entry of that row is nonzero.
+\end{proof}
+
+When $r=1$ and the groups avoid the diagonal, the discrepancy is determined by a single vector. We can then sum the individual estimates before taking absolute values.
+\begin{samepage}
+\begin{lemma}\label{lem:rankone}
+Suppose $r=1$ and there is a site $i$ with $(F_a)_i=\sqrt{p_a}$ and $i\notin G_a$ for every $a$. Thus the $i$th row of $F-Y$ is $(\sqrt{p_a})_a$, and there is a unique column $w$ with $F_a-Y_a=\sqrt{p_a}w$ for every $a$. Put $g=\|w\|^2/2$. Then
+$$k\le 4+\frac{(d-1)^2}{d-\frac{1}{4}}.$$
+If $m=\min_a|G_a|$, put $c=N/m-d$. In the notation of the proof one also has
+$$k\le \frac{(d+2c-2)^2}{d+c(c-1)}$$
+whenever $c-2g\ge1/2$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Write $F_a=Y_a+\sqrt{p_a}w$ with $w_i=1$, possible by the rank assumption and the specified row. The identities $F_a^*F_b=Y_a^*Y_b$, divided after expansion by $\sqrt{p_ap_b}$, give $Y_a^*w=-\gamma\sqrt{p_a}$ for a common $\gamma$, where $g=\operatorname{Re}\left(\gamma\right)=\|w\|^2/2>0$. Consequently $F_a^*w=\overline{\gamma}\sqrt{p_a}$. The vectors $e_i,Y_1,\ldots,Y_k$ are orthonormal, so
+$$2g\ge 1+|\gamma|^2P\ge1+g^2P,\qquad g\le \frac{1}{1-\sqrt{1-P}} .$$
+Put $q=w^*Tw$, $Q=|q|$, and choose $|\eta|=1$ with $q=Q\eta$, using any unit $\eta$ if $Q=0$. Set $x_a=\operatorname{Re}\left(z_a\overline\eta\right)$ and $X=\sum_a p_ax_a$. Since $F_a$ is a unit eigenvector of $T$, expansion gives
+$$Y_a^*TY_a=(1-2gp_a)z_a+p_a q .$$
+Multiply by $\overline{z_a}$, take real parts and sum over $a$. The basic estimate gives
+$$k-2gP+QX\le dP .$$
+On the other hand, expanding $w$ in an orthonormal eigenbasis extending the $F_a$ and taking real parts after multiplication by $\overline\eta$ gives
+$$Q\le 2g-|\gamma|^2(P-X)\le 2g-g^2(P-X).$$
+In particular $2g-Q\ge0$. Eliminating $X$ without dividing by $Q$ and then using $g^2P\le 2g-1$, we obtain
+$$k\le dP+(2g-Q)\left(P+\frac{Q}{g^2}\right),\qquad kg^2\le4g^2+2(d-1)g-d+Q-Q^2 .$$
+Use $Q-Q^2\le1/4$ and maximize the resulting quadratic in $1/g$ to get the first bound. On a smallest group the basic estimate also gives $Q\ge c-2g$ by the reverse triangle inequality. If $c-2g\ge1/2$, the function $x-x^2$ decreases on this range. Thus
+$$kg^2\le 2(d+2c-2)g-\bigl(d+c(c-1)\bigr).$$
+A second maximization in $1/g$ proves the refinement.
+
+\end{proof}
+
+\smallskip
+\noindent\emph{Consequences at order $25$.} For integral $d\ge2$ the first rank-one bound gives $k\le d+2$, since $4+(d-1)^2/(d-1/4)<d+3$. For $N=25$ this gives $k\le7$. If $k\ge5$ and $m=1$, then $P\ge1/5$, whence $g<19/2$. With $c=20$ the refinement gives $k\le1849/385<5$, impossible. If $k\ge7$ and $m=2$, then $P\ge14/25$, whence $g<3$. With $c=15/2$ it gives $k\le1296/215<7$, again impossible.
+
+\section{Linear relations and ranks of parts}\label{sec:order25}
+
+We now put the rows back together. The mask $Y_a$ again denotes the full matrix equal to $U/z_a$ on the entries assigned to $a$ and zero elsewhere. There are $2$ ways to vary its phase. We can multiply the spectral term by a scalar, which preserves unitarity, or multiply the assigned cells by the same scalar, which preserves flatness. The difference between the $2$ changes is a multiple of
+$$D_a=P_a-Y_a.$$
+If the differences cancel exactly as we vary several phases, we obtain an actual family. Here is the simplest case.
+
+Suppose that $s$ matrices $D_a$ lie in a complex line. Write $D_a=c_aD$ with $D\ne0$. All we have to do is vary $s$ phases $w_a$ subject to
+$$\sum_a c_aw_a=\sum_a c_a z_a.$$
+Geometrically, the left hand side is the endpoint of a polygonal path with prescribed side lengths. Away from a collinear configuration the endpoint map has real rank $2$. Fixing the endpoint therefore leaves $s-2$ parameters. This is the source of the factor $2$ in the following lemma. In higher rank we must justify that the equations are independent.
+
+There is one potential obstruction. The coefficients in a complex linear relation may force the derivative of one real equation to be a combination of the others. Since the variables lie on circles, the conjugate equations involve the inverse phases. A dependence at the derivative level will therefore put algebraic restrictions on a subset of the phases. The strict half property will rule out exactly these restrictions.
+
+\begin{samepage}
+\begin{lemma}\label{lem:maskrank}
+In any order let $J$ be a set of nonminimal singleton labels with the strict half property over a countable algebraically closed field $K'$ stable under conjugation and containing the eigenbasis and the masks. For $A\subset J$ put
+$$r(A)=\dim_{\mathbb C}\operatorname{span}\{D_a:a\in A\},\qquad \Phi_A(w)=\sum_{a\in A}w_aD_a,\quad w\in\mathbb T^A.$$
+The nonzero rows and columns of $D_a$ are both indexed by $T_a$. If all the $T_a$ for $a\in A$ coincide, then $|A|\le4r(A)$. More generally, put $r=r(A)$. Suppose every subset $C\subset A$ of rank less than $r$ satisfies $|C|\le4r(C)$, and $|A|\ge4r-2$. Then the derivative of $\Phi_A$ at $z_A$ has real rank $2r$. Its local fibre through $z_A$ gives a commuting family of dimension $|A|-2r$ with all other phases fixed.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+The row and column counts put the support of $Y_a$ in $T_a^2$. If a row of $P_a$ indexed by $i\in T_a$ coincided with that of $Y_a$, all the $|V_{ja}|$ on $T_a$ would be equal. The common entry modulus in that row would give $1/|T_a|=1/\sqrt N$, contradicting nonminimality. The column argument is identical.
+
+To prove the derivative assertion, regard the matrices $D_a$, $a\in A$, as columns of a matrix with $N^2$ rows, and let $R$ be its row space over $K'$. Complexifying the derivative and dividing the columns by $\mathrm i z_a$ gives the $2$ row spaces
+$$R,\qquad \overline R\operatorname{diag}(z_a^{-2}),$$
+after extension of scalars. Suppose their intersection has dimension $w>0$. Let $H$ be the union of the supports in this intersection and put $r_H=r-r(A\setminus H)>0$. This is the dimension of the subspace of $R$ supported on $H$. The generic vector argument of \cite{comm2} gives
+$$\operatorname{trdeg}_{K'} K'(z_a:a\in H)\le 2r_H-w.$$
+Indeed a generic vector of the intersection, together with its coordinatewise product by $(z_a^2)$, lies in a pair of fixed spaces of dimension $r_H$. Their ratios recover the squares on $H$, and the vector also carries $w$ independent parameters over $K'(z_a:a\in H)$. Here a basis of the intersection can be taken over the field of the phases in $H$ by restricting both spaces to vectors supported there. The hypothesis on $A\setminus H$ gives $|H|\ge4r_H-2$, contradicting the strict half property. This proves the rank assertion.
+
+The real analytic implicit function theorem gives the claimed fibre. On it
+$$\sum_{a\in A}(w_a-z_a)P_a=\sum_{a\in A}(w_a-z_a)Y_a.$$
+The right hand side replaces $z_a$ by $w_a$ on the disjoint masks, preserving flatness. The left hand side makes the same change in the fixed eigenbasis, preserving unitarity and commutation. The phases determine the matrix injectively. For the common support assertion, choose a minimal counterexample $A$. Its proper subsets satisfy the rank hypothesis. The fibre would have dimension greater than $|A|/2$, contrary to the common support bound of \cite{comm2} and the open coordinate projection on the fibre.
+\end{proof}
+
+\subsection*{From a rank to a dimension}
+
+Here are the $2$ estimates at order $25$ that we shall prove independently in Section 7. After fixing all other eigenvalues, at most half of any $M\le14$ nonminimal eigenvalues can vary independently. For $7$ of them we have a stronger result if every pair is algebraically independent over $K$ before fixing the others. In this case only $2$ can vary independently after conditioning. The distinction matters in the rank calculation below.
+
+For any $b$ residual labels pairwise algebraically independent over $K$, their conditional cost is at least
+$$B(b)=\left|\{v\in\{1,2,3,5,7,11,13\}:v\le b\}\right|.$$
+Indeed $1$ or $2$ moving labels are excluded by \cite{comm2}, and $3$ moving labels would require the order to be $4$ times a square. At $5$ use the $5$-label bound of \cite{comm2}. At $7$ use the stronger estimate of Theorem~\ref{thm:seven25}, which gives a deficit of $7-2=5$. At $11$ and $13$ use the half bound of Theorem~\ref{allthirteen}. Between these sizes fix the extra phases first.
+
+For example, a set of $7$ labels of rank $2$ would leave $7-2\cdot2=3$ parameters. The bound $B(7)=5$ allows only $2$. To apply this argument we must ensure that the new point on the fibre still satisfies the independence condition.
+
+\begin{samepage}
+\begin{lemma}\label{lem:lowrank}
+At order $25$, under the hypotheses of Lemma~\ref{lem:maskrank}, sets of discrepancy ranks $1$, $2$ and $3$ have at most $2$, $6$ and $12$ labels respectively.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+We explain how to choose a point on a positive-dimensional fibre of $\Phi_A$. Select $2r$ independent real derivative columns to solve for the corresponding angles. The remaining angles run over an open set. Their phases can be chosen algebraically independent over the algebraic closure of $K'$ enlarged by the fixed spectrum, including any minimal phases. At the same time every pair in $A$ can be kept algebraically independent over $K'$. Indeed the first requirement removes only countably many proper algebraic zero sets in the free coordinates. For the second, each nonzero polynomial in a pair over $K'$ is nonzero at the original point by the strict half property. Its restriction to the connected analytic chart therefore has a zero set with empty interior. By the Baire category theorem these exceptional sets cannot cover the chart.
+
+For example, for $3$ discrepancies of rank $1$ the fibre is an arc on which every phase moves. Any $2$ derivative columns are independent over the reals, since real dependence would put the squared ratio of the $2$ phases in $K'$. This observation applies in every order.
+
+Here are the $3$ comparisons, in the order in which we need them.
+$$\begin{array}{c|c|c|c}
+\text{rank }r&\text{size }s&\text{dimension }s-2r&\text{upper bound }s-B(s)\\ \hline
+1&3&1&0\\
+2&7&3&2\\
+3&13&7&6
+\end{array}$$
+Take successively $3,7,13$ labels of ranks $1,2,3$. In each case all smaller ranks satisfy the hypothesis of Lemma~\ref{lem:maskrank} by the preceding cases. The new point would have conditional deficit at most $2,4,6$ respectively, whereas the lower bounds $B(3),B(7),B(13)$ are $3,5,7$. Here the eigenbasis and the supports have not changed. The chosen free phases remain independent over the smaller field used to define the conditional degree, and every pair is independent over the original field. For a larger set of the same rank select a subset of the indicated size containing a basis of discrepancies.
+\end{proof}
+
+Rank $4$ will require a different argument. A fibre on $21$ labels would have $13$ parameters. The bound $B(21)=7$ allows $14$, so the preceding comparison alone is inconclusive.
+
+\begin{samepage}
+\begin{lemma}\label{lem:rankextras}
+At order $25$ a set of rank $4$ under the same hypotheses has at most $20$ labels.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Let $L_i$ be the span of the discrepancies missed at an active row $i$. By Lemma~\ref{lem:maskrank} evaluation on the row kills $L_i$ and is nonzero on every visible discrepancy. Thus $j=\dim L_i\le3$. The missing labels have rank $j$. For $j=0,1,2,3$ there are thus at most $0,2,6,12$ of them, respectively. Dividing the visible rows by $\sqrt{p_{ia}}$ gives $2$ orthonormal systems with difference of rank at most $4-j$. By Lemma~\ref{lem:stricttrace} the visible count is at most $4+4(4-j)$, also valid at row rank zero since then at most $5$ labels are visible. Adding gives
+$$\begin{array}{c|rrrr}
+j&0&1&2&3\\ \hline
+\text{missed}&0&2&6&12\\
+\text{visible}&20&16&12&8\\ \hline
+\text{total at most}&20&18&18&20 .
+\end{array}$$
+This proves the bound at every active row.
+\end{proof}
+
+\section{Removing small sets of phases}\label{sec:reduce25}
+
+A family of dimension $16$ would supply a spectral list of degree at least $16$ by the open projection argument of \cite{comm2}. Its total deficit would be at most $9$. We first separate the phases which use up at least half their number in deficit. On what remains, the rank bounds of the preceding section will leave at most one linear relation.
+
+Write $g$ for the number of minimal columns, so $0\le g\le5$. By \cite{comm2} their supports are disjoint and their phases can be chosen independently since each acts on a separate square. The residual list of $25-g$ phases has deficit at most $9$. Multiply it by a common independent unit scalar, which preserves flatness, cannot decrease the degree and makes every coordinate transcendental. Choose the minimal phases independently of this new list.
+
+Whenever a group of phases loses at least half its size in degree, fix it by adjoining its values to the base field. Repeat until no such group remains. Take the algebraic closure at each step. Let $A$ be the set adjoined, $a=|A|$ and $u$ its total cost. The $m$ remaining labels, called ordinary below, have the strict half property and deficit at most $C$, where
+$$m=25-g-a,\qquad C=9-u,\qquad a\le2u,\qquad 0\le u\le2.$$
+Indeed if $m\le12$, the conditional half bound would give total cost at least $(25-g)/2>9$. Otherwise the remaining list costs at least $7$. If $u>0$ then $a\ge u+1$ since the first coordinate adjoined was transcendental.
+
+For example, if this operation removes $4$ phases then $4\le2u\le4$. Hence $u=2$ and the remaining $21-g$ phases have lost at most $7$ parameters. This is the least loss permitted by the conditional estimate. Such an equality leaves very little choice for the linear relations among the other eigenvalues.
+
+Group the fixed terms, including any minimal phases, into index zero when present. Put $\varepsilon=1$ in this case and $\varepsilon=0$ otherwise. Multiply by a fresh common independent scalar. The $m+\varepsilon$ resulting labels have deficit at most $C$ over the field of fixed data. If zero occurs, its coordinate is the scalar, so both size and degree have increased by one. Without zero, multiplying by the scalar cannot decrease the degree of any subset, as we see by adjoining the scalar on both sides. Every pair of labels is independent.
+
+\smallskip
+\noindent\textit{Counting the parts.} Write $\ell$ for the dimension of the space of linear relations on this scaled list. Restriction to the ordinary coordinates is injective on the relations. Before scaling, these are affine equations in the ordinary phases. Differentiating both the equations and their conjugates gives $2\ell$ independent conditions by the strict half property \cite{comm2}. Thus $2\ell\le C$. Write $h$ for the number of parts of the product partition and $t$ for the sum of their degrees minus their joint degree. Let $j$ be the number of ordinary singleton parts. Their discrepancies have rank at most $\ell$, since the rows of the discrepancy matrix are restrictions of relations by \cite{comm2}. Their masks are defined over the field of fixed data. Thus Lemmas~\ref{lem:lowrank} and~\ref{lem:rankextras} give
+$$\begin{array}{c|rrrrr}
+\ell&0&1&2&3&4\\ \hline
+\text{upper bound for }j&0&2&6&12&20.
+\end{array}$$
+The table stops at $4$ since $2\ell\le C\le9$.
+
+The conditional cost of these $j$ labels, after fixing the other parts, is at least
+$$Q(j)=B(j)+\mathbf{1}_{\{j\ge16\}}.$$
+Indeed we can restore the full scaled matrix with the minimal phases included. Fixing the other parts fixes the individual spectral phases outside the singletons, since the grouped phases are known multiples of index zero. Thus $B(j)$ applies. For $j\ge16$ the rank is $4$ and the derivative in Lemma~\ref{lem:maskrank} has real rank $8$. The singleton coordinates satisfy linear equations with fixed right hand sides, since the rows of the discrepancy matrix are restrictions of relations. Differentiating those equations and their conjugates, using $\bar z_a=1/z_a$, gives the same $8$ independent rows as in that lemma. The rank persists after extension to the field fixing the other parts, giving cost at least $8$.
+
+The degree loss among the other parts is therefore at most $t-Q(j)$, in particular $t\ge Q(j)$. Their cells are linear combinations of their own collection of labels by the elimination of singleton coefficients in \cite{comm2}. The determinant argument there bounds the number of noninternal parts in this collection by $t-Q(j)$. Each internal nonsingleton costs at least $2$, while the sum of all individual part costs is at most $C-t$. Together with the product inequality this gives
+$$m+\varepsilon-3C+2\ell+2t\le h\le\varepsilon+j+t-Q(j)+\frac{C-t}{2}.$$
+Equivalently the $2$ bounds are compatible only if
+$$\delta=m-\frac72 C+2\ell\le j-Q(j)-\frac32 t\le j-\frac52 Q(j).$$
+For $1\le j\le12$ the last expression is at most $-3/2$, and for $13\le j\le20$ it is at most zero.
+
+\begin{samepage}
+\begin{proposition}\label{prop:minimal25high}
+A spectral list with a minimal column at order $25$ has degree at most $15$ over $K$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Assume the contrary and use the above reduction with $g>0$.
+
+\noindent\emph{Local compression.} For each minimal square restrict the remaining $m$ vectors to its $5$ sites. Let $R$ be the greatest of the resulting vector-space ranks. The outer products supply affine equations by compression, so $R\le\ell$. Moreover
+$$R\ge R_0=4-\min\left\{\left\lfloor\frac{a}{2}\right\rfloor,\left\lfloor\frac{a}{g}\right\rfloor\right\}.$$
+Indeed on each square a space of dimension at least $4-R$ is orthogonal to both the minimal column and all $m$ remaining labels. It lies in the spectral span of $A$. These spaces are mutually orthogonal. Each is also orthogonal to its image under $U$, by the exact form of the compression to that square. This proves both estimates involving $a$. When $g=2$ and $a=4$, the value $R=4-a/2$ is impossible. $2$ such spaces of dimension $a/2$ would fill the span of $A$ and $U$ would carry one isometrically onto the other. The off-diagonal block between those $2$ squares has squared Hilbert-Schmidt norm $1$ by flatness, which precludes this.
+
+If $R=\ell$ and $C\le2\ell+1$, take a square attaining $R$. The outer product span has dimension exactly $R$. As in the proof for order $16$ in \cite{comm2}, the nonzero restrictions lie on $R$ lines giving $R$ disjoint groups of labels. Each costs at least $2$ by differential doubling applied to its affine relation. By adding the costs of the other groups first, each therefore costs at most $3$ after fixing all other labels and has at most $4$ labels by $B(5)=4$ and the tower rule. At most one label lies outside these groups. $2$ would cost at least $2$ conditionally by the one- and $2$-label exclusions in that paper. Hence $m\le4\ell+1$, impossible since $m\ge20-2u$ and $\ell\le\lfloor(9-u)/2\rfloor$.
+
+The remaining substitutions are short. At $u=0$ we would have $R=\ell=4$, already excluded. At $u=1$ we need $a=2$, $g\le2$, $R=3$ since $R=4$ is excluded. At $u=2$ we need $R\le2$ since $R=\ell=3$ is excluded. Thus $a=4$ and $g=1$ by the compression bound and its exception. We obtain
+$$\begin{array}{c|c|c|c|c|c}
+u&a&g&R&\ell&\delta\\ \hline
+1&2&1,2&3&3&1-g\\
+1&2&1,2&3&4&3-g\\
+2&4&1&2&2&-\frac12\\[3pt]
+2&4&1&2&3&\frac32
+\end{array}$$
+Positive values of $\delta$ are impossible. In the first and third lines $j\le12$ and $\delta\ge-1$, forcing $j=0$ and then $t=0$. The program \texttt{bounds25.py} verifies these substitutions and the row bounds of the next section. The program \texttt{minimal\_cases.py} also checks the count with weaker bounds on the ranks and deletion costs.
+
+Now $h\ge3$, so at least $2$ parts avoid zero. As $t=0$ the degree of each part is unchanged upon fixing all the others. It is strictly greater than half its size by the strict half property. The conditional half bound through $14$ labels therefore forces each of the $2$ parts to cost at least $7$, impossible.
+\end{proof}
+
+\begin{samepage}
+\begin{lemma}\label{lem:strictbig}
+With $g=0$ the reduction of this section gives $\ell\le1$, and $\ell=0$ when $u=2$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+We have $\delta=-13/2-a+7u/2+2\ell$. For $\ell=4$ this is positive. For $\ell=3$ it is at least $-1/2$, and for $\ell=2$ it is at least $-5/2$. When $\ell=1$ and $u=2$ it is at least $-3/2$. In all these cases $j\le1$. Indeed for $\ell\le2$ we have $j\le6$ and $j-5Q(j)/2\le-3$ for $2\le j\le6$. For $\ell=3$ use the bound for $j\le12$. Also $t\le1$ by the inequality retaining $t$.
+
+If $t=0$, the lower bound for $h$ gives at least $2$ parts avoiding zero, impossible as in Proposition~\ref{prop:minimal25high}. If $t=1$, the same bound gives $h\ge\varepsilon+4$, hence at least $3$ nonsingletons avoiding zero. A part of this kind with cost $e$ has size at least $2e+1$ by the strict half property, and conditional cost at most $e+1$. For $e=0,1,2$ compare with $B(2),B(3),B(5)$ respectively, using that a nonsingleton has at least $2$ labels. Thus the $3$ parts cost at least $9$ together, whereas $C-t\le8$.
+\end{proof}
+
+\section{The maximum in order 25}\label{sec:finish25}
+
+We now have no minimal columns and at most one linear relation. In a row with many singleton parts, this means that $2$ orthonormal systems must agree up to a change of rank $1$. On removing the group containing the diagonal site, we are exactly in the situation of Lemma~\ref{lem:rankone}.
+
+Here is why the group containing $i$ is special. In the normalized row calculation the $i$th entry of $F_a$ is $\sqrt{p_a}>0$. The $i$th entry of $Y_a$ is zero except possibly in this one group. Thus, after dropping the group, the $i$th row of $F-Y$ is known. When the difference has rank $1$, this determines the relative coefficients of all its columns.
+
+\begin{samepage}
+\begin{lemma}\label{lem:offgroups}
+At $N=25$ let $H$ be a list of nonminimal spectral indices seen in row $i$, with disjoint sets of assigned sites $G_a$ avoiding $i$, $a\in H$. Suppose $|G_a|=25p_a$, $p_a=|V_{ia}|^2$, and $U_{ij}/z_a$ is in the field of definition on $G_a$. Write
+$$F_a=\left(\frac{V_{ia}\overline{V_{ja}}}{\sqrt{p_a}}\right)_j,\qquad Y_a=\left(\frac{\mathbf{1}_{j\in G_a}U_{ij}}{z_a\sqrt{p_a}}\right)_j .$$
+If $\operatorname{rank}(F-Y)=1$, then $|H|\le7$. For $|H|\ge5$ every group has at least $2$ sites, and for $|H|=7$ every group has at least $3$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Both systems are orthonormal by orthogonality of the spectral columns and disjointness of the groups. We have $U^tF_a=z_aF_a$ and $(F_a)_i=\sqrt{p_a}$. The assertions follow from the order $25$ bounds of Lemma~\ref{lem:rankone}.
+\end{proof}
+
+\begin{samepage}
+\begin{lemma}\label{lem:dichotomy}
+Suppose a spectral list for a flat unitary of order $25$ has degree at least $16$. After deleting the minimal columns and fixing the small sets of phases at total cost $u$, let $m$ count the remaining ordinary labels. Every active row sees at least $m-1$ ordinary labels or else $u=0$ and the row sees between $5$ and $8$ labels, at cost exactly $2$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Let $r$ be the number of ordinary labels visible in the row. Its cost over the field of fixed data is at least $2$ and $r\ge5$ by the deletion estimate of \cite{comm2} and the strict half property. The complementary $m-r$ labels cost at least $B(m-r)$ after fixing the visible ones. Thus the row costs at most
+$$c_*=C-B(m-r).$$
+Assume $r\le m-2$. When $u=0$ and $r\le8$ we have $c_*=2$ as claimed. We exclude all other possibilities.
+
+For the row partition let $h$ be its number of parts and $t$ the sum of their degrees minus their joint degree, over the same fixed field. Include the scaled index zero when visible, writing $f=1$ then and $f=0$ otherwise. The coefficient vector of the fixed part is orthogonal to all ordinary coefficient vectors and its squared norm is the total weight of the frozen labels in this row. Let $n=r+f$ and let $c$ be the deficit of the $n$ scaled coordinates over the fixed field. Then $c\le c_*$, since scaling does not decrease degree and increases it by one if zero is visible. The row has at most one linear relation by Lemma~\ref{lem:strictbig}. If there is none, any internal part avoiding zero owns the diagonal cell by the row product argument of \cite{comm2}. Thus
+$$n-3c+2t\le h\le1+f+t,\qquad r\le3c_*+1.$$
+For $u=2$ this already gives a contradiction. Indeed $m\ge21$ and the values $c_*=2,3,4,5$ require $r\ge11,15,17,19$ respectively. For $u=0,1$ the first $3$ columns of the table below also give $r>3c_*+1$.
+
+Suppose there is one relation. Put $H_*=r-3c_*+2$. The lower bound for the number of parts becomes $h\ge f+H_*+2t$. By the determinant argument at most $t$ parts fail to be internal. Each internal nonsingleton costs at least $2$ by the cost bound for internal parts in \cite{comm2} and the independent-part argument of the same paper. Thus the number $s$ of ordinary singleton labels satisfies
+$$s\ge H_*+t-\left\lfloor\frac{c_*-t}{2}\right\rfloor .$$
+Write $J$ for these labels. The columns $F,Y$ defined in Lemma~\ref{lem:offgroups}, now allowing one group to contain the diagonal site, satisfy $\ker(F-Y)=\ker(I-Y^*F)$. Taking the inner product of the physical row with each $Y_j$ shows that the rows of $I-Y^*F$, with the weights $\sqrt{p_b}$ restored on the columns, are restrictions of relations on the scaled list in this row. Each diagonal coefficient is nonzero, since $F_j=Y_j$ would force minimality. Thus if $s>0$, the rank is one and the relation involves every label in $J$. In particular $t\ne0$, as otherwise each singleton would be transcendental over all other labels of the row.
+
+If $s\ge2$, differentiating this relation and its conjugate after fixing the remaining row labels costs at least $2$. Proportional differential rows would make squared ratios of distinct singleton coordinates constant, impossible by pairwise independence. Thus $t\ge2$. Each cell outside the singleton groups lies in the linear span of the remaining row labels, since its coefficient row restricted to $J$ comes from $F-Y$ and can be eliminated by the relation. The loss between the parts outside $J$ is at most $t-2$. Applying the determinant argument to them gives
+$$s\ge H_*+t+2-\left\lfloor\frac{c_*-t}{2}\right\rfloor \ge H_*+4-\left\lfloor\frac{c_*-2}{2}\right\rfloor =:s_* .$$
+The following table gives the least $r$ at each $c_*$ in the ranges under consideration. It suffices to test these endpoints because $H_*$ and $s_*$ increase with $r$ at fixed $c_*$. The last $2$ columns use the smaller of the $2$ minima for $r$.
+$$\begin{array}{c|cc|cc}
+c_*&r_{\min}\ (u=0)&r_{\min}\ (u=1)& H_*-\lfloor \frac{c_*}{2}\rfloor &s_*\\ \hline
+2&9&11&4&9\\
+3&13&13&5&10\\
+4&15&17&3&8\\
+5&19&19&4&9\\
+6&21&21&2&7\\
+7&23&\text{-}&1&6
+\end{array}$$
+In particular the first estimate for $s$ gives $s>0$, hence $t\ge1$. The same estimate then gives $s\ge2$ and the improved bound applies.
+
+Discard a group containing the diagonal site, if any. At least $s-1$ groups remain, so $s\le8$ by Lemma~\ref{lem:offgroups}. Over the remaining groups let $E=\sum_b(|G_b|-1)$. We claim that $E\le25-n+1$ and that $E\le25-r$ if $u=0$. Indeed, map the $25$ coordinate vectors to the rows of the $25$ by $n$ coefficient matrix of the physical row, with the fixed terms combined when present. This map has rank $n$ by orthogonality. In a group $G_b$ all images are multiples of the $b$-th coordinate vector modulo the line of relations. Taking $|G_b|-1$ independent combinations killing this coordinate term in each group gives $E$ independent vectors mapping into that line. For $u=0$ the images on off-diagonal sites sum to zero across their coordinates by unitarity of $V$. The relation line cannot have coordinate sum zero, since a nonzero multiple of a coordinate vector occurs modulo it. The $E$ combinations then map to zero.
+
+If $s=8$ then $r\ge15$ by the table. The $7$ groups away from the diagonal give $E\ge14$ by Lemma~\ref{lem:offgroups}, whereas $25-n+1\le11$. If $s=7$ then $r\ge21$ and at least $6$ groups give $E\ge6>25-n+1$. Finally $s=6$ requires $r=23$ and at least $5$ groups give $E\ge5>25-n+1$. These are all the cases, since $6\le s\le8$.
+\end{proof}
+
+\smallskip
+\noindent\textit{Combining the rows.} Call an active row dense if it misses at most one ordinary label, and sparse otherwise. The decisive point is that the sparse rows together see at most $8$ labels. After fixing them, every remaining active row is dense.
+
+\begin{samepage}
+\begin{theorem}\label{thm:twentyfive}
+For pairwise commuting complex Hadamard matrices we have
+$$d(25)=15,$$
+counting the scalar direction.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+For the lower bound use the symmetric construction of \cite{comm1} on $\mathbb Z_5$. With $w=e^{2\pi i/5}$ and $Q$ symmetric with unimodular entries the normalized matrices are
+$$(U_Q)_{ia,jb}=\frac15w^{aj-ib}Q_{ij}.$$
+Thus $5U_Q$ is obtained from the right Di\c t\u a product $F_5\otimes_Q F_5$ \cite{dit} by taking its column $(-b,j)$ as the new column $(j,b)$. The table is recovered from the blocks, giving $5$ diagonal and $10$ off-diagonal parameters. Summing over the inner Fourier index gives
+$$(U_Q U_{Q'})_{ia,kc}=\frac{\delta_{ik}}5\sum_{j\in\mathbb Z_5}w^{(a-c)j}Q_{ij}Q'_{ji}.$$
+This is symmetric in $Q,Q'$ since both tables are symmetric.
+
+Suppose there is a manifold of dimension at least $16$. Choose a list of degree at least $16$ as in Section~\ref{sec:reduce25}. Proposition~\ref{prop:minimal25high} excludes minimal columns. If all active rows were dense, the $1$-omission estimate of \cite{comm2} would give
+$$m-C\le\left\lfloor\frac{m}{2}\right\rfloor.$$
+This fails since $m\ge25-2u$ and $C=9-u$. Thus a sparse row exists and $u=0$ by Lemma~\ref{lem:dichotomy}.
+
+Suppose the union of the labels seen by the sparse rows has more than $8$ elements. Choose a minimal collection of $k\ge2$ sparse rows with union of size $b>8$. Its cost is at most $9-B(25-b)$. Each row costs $2$, and each row after the first adds at least one unit of cost, or at least $2$ if it adds $3$ or more fresh labels, by the conditional row bound of \cite{comm2}.
+
+For $2$ rows, at least $2$ labels are common. Indeed flatness gives one and orthogonality of the rows of $V$ excludes exactly one. Thus $b\le14$. Up to $b=12$ the cost is at most $2$, impossible. At $b=13,14$ it is at most $3$, whereas the second row adds at least $5$ labels and hence $2$ more units of cost. For $k\ge3$, each row has at least $b-8$ labels unique to it by minimality. Then $k(b-8)\le b$, so $b\le12$, again impossible.
+
+Consequently the sparse rows see $r\le8$ labels altogether. These have cost exactly $2$, since $9-B(25-r)=2$. Adjoin them, leaving $M=25-r\ge17$ labels of conditional degree $d\ge M-7$. Each remaining active row misses at most one of these labels. The same $1$-omission estimate gives
+$$M-7\le d\le\left\lfloor\frac{M}{2}\right\rfloor,$$
+which would require $M\le14$. This proves the upper bound.
+\end{proof}
+
+\smallskip
+\noindent\textit{An estimate using all rows.} There is also a useful refinement of the $2$-color estimate in \cite{comm2}. Summing the inequalities over the rows retains an extra unit from a prescribed row. This works even for unbalanced choices of colors. The program \texttt{row\_cases.py} checks the row and union bounds with the weaker cost thresholds $1,2,3,5,8,11$. In particular, without a first deletion the elementary $2$-color count leaves the $3$ pairs below.
+
+\begin{samepage}
+\begin{lemma}\label{lem:aggregate}
+Use the setting of the $2$-color argument of \cite{comm2} with nonminimal labels. Suppose each of the $T$ active rows misses at most one of the $M$ labels. Write $d$ for the conditional degree. Fix $l,m\ge1$ with $l+m+2=d$ and specify an active row. One can choose a basis visible in this row, split it into groups of $l+1$ and $m+1$ labels, and find positive integers $a,b,P,Q$ satisfying
+$$\begin{aligned}
+&a+b\le T,\qquad P+Q\le M,\qquad P\ge l+1,\quad Q\ge m+1,\\
+&Ta\le NP\le T(T-b), \qquad Tb\le NQ\le T(T-a),\\
+&Nl\le a(T-b),\quad Nm\le b(T-a),\\
+&a(T-a)\le N(P-l),\qquad b(T-b)\le N(Q-m),\\
+&N((d-1)T+1)\le N\big((T-b+a)P+(T-a+b)Q\big)\\
+&\hspace{47mm}{}-T\big(a(T-b)+b(T-a)\big).
+\end{aligned}$$
+At order $25$, when $T\le24$, the pairs $(M,d)=(17,10),(16,10),(15,9)$ are impossible.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Choose the basis among the labels seen by a specified active row. Indeed if a label is missed it is algebraic after fixing all other labels by the deletion lemma of \cite{comm2}. Send the $2$ sets of basis coordinates to distinct positive and negative powers as in the $2$-color argument there. Denote the numbers of spectral labels strictly above and below the constant scale by $P,Q$, and the resulting cell counts on row $i$ by $x_i,y_i$. Their minima are $a,b$, respectively. Then $x_i+y_i\le T$ and the $2$ lists of column counts coincide with their row counterparts. The first $4$ lines follow from these facts and the minimum-row estimates in that proposition.
+
+Apply the row estimate for ordered levels in \cite{comm2} at both ends on every active row. Each sees at least $d-1$ selected levels and the specified one sees $d$. Summing first by rows and then by columns gives
+$$N((d-1)T+1)\le \sum_i(x_i^2+y_i^2).$$
+Since $(x_i-a)(T-b-x_i)\ge0$, we have $x_i^2\le(T-b+a)x_i-a(T-b)$. Use $\sum x_i=NP$ and the corresponding formulas for $y$ to obtain the last inequality.
+
+Here are the small integer checks, with $l+1=\lfloor d/2\rfloor$. Denote the right side of the last inequality minus $25(d-1)T$ by $H$. The count uses only the first $4$ lines and $25M\le T^2$.
+$$\begin{array}{cc|cc|r|r|c}
+M&d&l&m&\text{count}&\max H &(T,a,b,P,Q)\text{ at a maximum}\\\hline
+17&10&4&4&0&\text{-}&\text{-}\\
+16&10&4&4&1&-500&(20,10,10,8,8)\\
+15&9&3&4&7&1&(24,4,5,7,8)
+\end{array}$$
+To verify the entries, loop over $\lceil5\sqrt M\rceil\le T\le24$, $1\le a<T$ and $1\le b\le T-a$, discarding failures of the third line. Set
+$$P_0=\max\left\{l+1,\left\lceil \frac{Ta}{25}\right\rceil,l+\left\lceil \frac{a(T-a)}{25}\right\rceil\right\}, \quad P_1=\left\lfloor \frac{T(T-b)}{25}\right\rfloor .$$
+Use the exchanged bounds for $Q_0,Q_1$. For each $P_0\le P\le P_1$ count the integers in $[Q_0,\min(Q_1,M-P)]$ and evaluate $H$ at the upper endpoint of each nonempty interval. This suffices since $H$ increases with $Q$. The program \texttt{check.py} calls \texttt{row\_cuts.py} for this calculation. The $2$ finite maxima are less than $25$.
+\end{proof}
+
+The symmetric table therefore settles the global dimension question at order $25$. There is a separate conditional problem even here. Can $15$ nonminimal phases have degree $8$ when the remaining $10$ are fixed?
+
+\section{The conditional estimate through 14 labels}\label{sec:thirteen}\label{sec:small25}
+
+We now supply the estimate on $7$ phases used in Section~\ref{sec:order25}. The argument uses only the general estimates of \cite{comm2} recalled in Section~\ref{sec:row}. In a matrix of order $25$ choose a set $J$ of $M$ nonminimal phases and fix all the others. How many of the remaining phases can we choose independently? We first recall the bound valid in every order.
+
+\begin{samepage}
+\begin{theorem}\label{thm:eleven25}
+The conditional deficit satisfies
+$$M-d_J\ge\min\left\{\left\lceil\frac{M}{2}\right\rceil,6\right\}$$
+for all $M$ and all orders, in particular for $N=25$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+For $M\le12$ the conditional half bound of \cite{comm2} gives $d_J\le\lfloor M/2\rfloor$. For $M>12$, first adjoin any $M-12$ phases of $J$ to the field fixing its complement. They contribute at most $M-12$ degrees of freedom. The remaining $12$ contribute at most $6$ over this enlarged field by the same bound. Thus $d_J\le M-6$.
+\end{proof}
+
+At order $25$ we shall replace $6$ by $7$. The first possible failure is at $13$ labels, and the general analysis of \cite{comm2} reduces it at this order to a row seeing $6$ of the $13$. Its $7$ missing labels would still have $3$ degrees of freedom after fixing the $6$. We shall prove that they have at most $2$. This stronger $7$-label estimate will also enter the proof of the global bound.
+
+Here and below the original field $K$ contains the eigenbasis and its conjugate, before adjoining any spectral phases. We recall $2$ more consequences of \cite{comm2}. For pairwise independent residual phases over $K$, sets of $5$ or $6$ cost at least $4$, and $8$ cost at least $5$. In the latter case the only exception would require an integer $q$ with $q^2=8\cdot25$. All these costs are conditional on the other phases. We may fix minimal phases to one when studying the residual list, since their squares carry no residual entries. Adjoining their actual values can only decrease the conditional degrees.
+
+\smallskip
+\noindent\textit{$2$ consecutive levels.} If $7$ pairwise independent phases had conditional degree $3$, we could prescribe $3$ different rates of growth. We will find that the other $4$ phases must join these $3$ in groups of sizes $3,1,3$. There are $2$ obstructions to this pattern. The middle phase needs a large support, whereas the $2$ extreme triples leave it too few cells. Here are the estimates needed to compare them.
+
+\begin{samepage}
+\begin{proposition}\label{prop:nine25}
+At order $25$ consider a set $J$ of residual labels with complement fixed. Degrees of subsets of $J$ in the first assertion are taken over the field fixing that complement. In the last $2$ assertions, degree at a site counts the nonzero entries of the indicated level in that row. Let $T$ be its active sites and $q=|T|$.
+\begin{enumerate}
+\item Let $A$ consist of the labels in $J$ seen by one row. If $|A|=r\ge4$, $A$ has degree $r-2$ and its phases are pairwise independent over the original field, then any $r-2$ of them are independent over the fixed field. Every row seeing at least $2$ labels of $A$ sees at least $r-1$ of them.
+\item If each site in $T$ sees at least $3$ labels of $J$, a rank-$2$ extreme strictly off the fixed scale meeting all $q$ sites is impossible for $q\ge15$. For $q=14$ such an extreme has minimum degree $2$.
+\item Suppose an extreme triple has degree $5$ at every active site and the next level on the same side of the fixed scale is a singleton. That singleton is supported on at most $12$ sites.
+\end{enumerate}
+\end{proposition}
+\end{samepage}
+\begin{proof}
+For the first assertion adjoin any $r-2$ of the labels of $A$. If they were dependent, at least one of the $2$ remaining labels would still move in that row. A single moving label is excluded by the deletion lemma of \cite{comm2} and $2$ by the independent pair lemma there. If a second row met the first in $2$ through $r-2$ labels from $J$, the corresponding cell would have fixed modulus as a linear combination of independent phases and a constant. Indeed, if the coefficients of $z_a,z_b$ are $\alpha,\beta\ne0$, its squared modulus has coefficient $\alpha\bar\beta\ne0$ at $z_a/z_b$. It cannot be constant on algebraically independent phases.
+
+For the second assertion let $m$ be the minimum degree of the pair. Degree one would force a projection diagonal of one at its unique neighbour by the projection trace estimate. That site sees a label outside the pair, which is impossible in this case. Hence $m\ge2$ and $qm\le50$. The $m$ neighbours of a minimum row have total degree at least $25$ by the same trace estimate and at most $50-m(q-m)$. For $q\ge15$ both $m=2$ and $m=3$ fail, and no larger $m$ is possible. At $q=14$ only $m=2$ survives.
+
+For the third assertion let $a$ be the singleton and $s_j=25|V_{ja}|^2$, integers by the ordered level construction of \cite{comm2}. If at least $13$ are positive, their sum of $25$ implies $s_i=1$ somewhere. The $2$ levels occupy $6$ cells in row $i$. Call their column set $E$. Each visible level contributes at least $1$ to the sum of the $2$ projection diagonals on $E$. Multiplying by $25$ gives a lower bound of $50$. On the other hand at least $13-6$ positive integers $s_j$ occur outside $E$. Thus
+$$50\le\sum_{j\in E}(5+s_j)\le30+25-(13-6)=48,$$
+a contradiction.
+\end{proof}
+
+\smallskip
+\noindent\textit{A triple on at least $15$ sites.} The row degrees of a leading triple add up to $75$. Thus on $15$ or more sites either every row has degree $5$ or some row is supported on at most $4$ sites. The latter possibility would force a large set of proportional rows. We give the details because on $14$ sites the argument will also require the opposite extreme.
+
+\begin{samepage}
+\begin{lemma}\label{lem:triple25}
+Suppose $N=25$ and an extreme matrix $X$ has rank $3$, with support on $q\ge15$ sites $T$. Suppose each site sees at least $2$ of its $3$ spectral columns, and all $25|V_{ia}|^2$ for these columns are integers. Then $q=15$ and all the row degrees are $5$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Write $P$ for the orthogonal projection onto the range of $X$. The row and column degrees of $X$ are $b_i=25P_{ii}$ and sum to $75$, with $b_i\ge2$. A set of sites supporting $r$ independent vectors of this range has total degree at least $25r$ by taking the projection trace. Rows of $X$ are viewed here as vectors after conjugate transposition. Proportional rows of $X$ are equivalent to proportional rows of the $3$-column spectral frame since all $3$ spectral coefficients are nonzero. The same holds for columns of $X$. The sum of the degrees in any such proportionality class is at most $25$, by the projection trace on a $1$-dimensional space of frame directions.
+
+The minimum degree cannot be $2$. Such a row sees just $2$ spectral columns, and a nontrivial combination of them with both coefficients nonzero is supported on $2$ neighbours. On the other $q-2$ sites their restrictions are proportional. Both must be nonzero at every one of these sites since each site sees at least $2$ columns. The projection trace of their $2$-dimensional space on these sites is at most one, whereas integrality makes it at least $2(q-2)/25>1$.
+
+\smallskip
+\noindent\emph{Minimum degree $3$.} Distinct degree-$3$ rows must be proportional, since $2$ independent ones would be supported on at most $6$ sites of total degree at most $75-3(q-6)<50$. Write $A$ for this class, $a=|A|\le8$. We have $a\ge5$. Indeed if some row has degree $4$, it and a degree-$3$ row are independent and their combined support contains at most $7$ sites. The remaining at least $8$ sites have total degree at most $25$, forcing at least $7$ to have degree $3$. Otherwise all other degrees are at least $5$, and removing the $3$ neighbours of a minimum row leaves total degree at most $50$ and at least $5(q-3)-2a$.
+
+The rows of $A$ have the same $3$ neighbours $B$ and the columns of $A$ the same $3$ neighbours $C$. Both avoid $A$ since a nonzero cell on $A^2$ would fill that square. The corresponding conjugate row and column vectors must be proportional by the same $6$-site calculation. Thus $B=C$. Every row in $A$ sees all $3$ spectral labels. Indeed if it saw only $2$, then off $B$ their restrictions would be proportional and everywhere nonzero as in the minimum-$2$ case. The ratio of their squared moduli on $A$ is $2$ or $1/2$, forcing projection trace at least $3(q-3)/25>1$ off $B$.
+
+In particular each of the $3$ squared moduli on $A$ equals $1/25$. On the $3$-dimensional range choose a unit vector $w$ in the direction of $P e_i$ for $i\in A$, where $e_i$ is the coordinate vector. Its $3$ spectral coefficients have equal modulus. Also $Xw$ and $X^*w$ are proportional and supported exactly on $B$. The $3$ eigenvalues therefore have the same argument modulo $\pi$. After a scalar rotation $X$ is Hermitian. Its trace is zero since $\langle w,Xw\rangle=0$ and $w$ has equal spectral weights. Complete $w$ to an orthonormal basis $w,v,p$ of the range with $v=Xw/\|Xw\|$. In this basis
+$$X=\begin{pmatrix}0&\lambda&0\\ \lambda&-\tau&\gamma\\0&\bar\gamma&\tau\end{pmatrix}, \qquad \lambda>0,\quad \tau\ne0,$$
+the latter by invertibility on the range.
+
+Write $D=T\setminus(A\cup B)$, $k=|D|=q-a-3$. The vector $p$ vanishes on $A$ and is nonzero throughout $D$, since a zero on $D$ would make that site's frame direction proportional to the one on $A$. Thus $X_{D,D}=\tau p_Dp_D^*$ fills $D^2$. Denote by $L$ and $W$ the numbers of nonzero cells of $X_{D,B}$ and $X_{B,B}$ respectively. Then
+$$75=6a+k^2+2L+W,\qquad 75-3a-k^2-L=\sum_{j\in B}b_j\ge26 .$$
+Indeed $v$ is supported on $B$, giving degree sum at least $25$. Equality would make the frame rows on $B$ proportional, giving $3$ equal integer degrees summing to $25$. Since $k\ge12-a$, only $(a,k)=(7,5),(8,5),(8,4)$ remain.
+
+If $k=5$, we have $L\le3$. Some row of $D$ is supported on $D$ alone. The corresponding vector in the range is a multiple of $p$, because vanishing on $A$ rules out $w$ and orthogonality to $v$ rules out $v$. Therefore $p_B=0$. Now $w_B\ne0$ by the strict degree sum on $B$, and $w_B\perp v_B$. From the displayed matrix, $X_{B,B}$ has rank $2$ and its range contains $v_B$, so $W\ge3$. Also each nonzero row of $X_{D,B}$ is proportional to $v_B^*$ and $L$ is divisible by $3$. When $a=8$ the counts give $L=0$, $W=2$, impossible. When $a=7$ they exclude $L=3$ since this gives $W=2$. If $L=0$, the restriction to $D$ is a separate rank-one block, and $p$ is an eigenvector. In the original $3$ spectral coordinates it must have exactly $2$ nonzero coefficients of equal modulus. Indeed it is perpendicular to $w$, all of whose coefficients have equal nonzero modulus, and the eigenvalues cannot all coincide by the zero trace. On $D$ each row has degree $5$ with frame direction $p$, so the $2$ nonzero weights $25|V_{ij}|^2$ there would each equal $5/2$.
+
+Finally let $a=8$, $k=4$. We have $2L+W=11$. As $L\le5$, the sum of degrees on $D$ is $16+L<25$, so every row of $D$ meets $B$ and $L\ge4$. In particular $p_B\ne0$, since otherwise $p$ would be supported on $D$. The compression to $B$ is indefinite since its quadratic form on $v_B$ and $p_B$ takes the opposite nonzero signs of $-\tau$ and $\tau$, using $v_B\perp p_B$. Hence $W\ne1$ and $L=4$, $W=3$. Each row of $D$ now has a single neighbour in $B$. The conjugate transposes of their restrictions to $B$ belong to $\operatorname{span}(v_B,p_B)$, so the neighbour is a common site $j$. Indeed $2$ different coordinate vectors would span that plane, which contains the full vector $v_B$.
+
+If $w_B$ were in this plane as well, the $2$ frame rows in $B\setminus\{j\}$ would be proportional since the plane contains $e_j$. Their square would contribute either zero or $4$ cells and the $2$ strips to and from $j$ together either zero or $4$, inconsistent with $W=3$. Thus the $3$ basis vectors restrict independently to $B$, making $X_{B,B}$ invertible. With $3$ nonzero entries it has exactly one in each row and column. The rank-$3$ identity
+$$X_{A,D}=X_{A,B}(X_{B,B})^{-1}X_{B,D}$$
+is impossible since its left side vanishes, $X_{A,B}$ is full and each column of $X_{B,D}$ has just one nonzero entry. This excludes minimum degree $3$.
+
+\smallskip
+\noindent\emph{Minimum degree $4$.} Suppose the minimum is $4$. The degree-$4$ rows are proportional, since otherwise $2$ independent vectors in the range of the projection would be supported on at most $8$ sites of total degree at most $75-4(q-8)\le47<50$. Call their set $A$, of size $a$. The frame rows indexed by $A$ are proportional as well, so $4a\le25$. On the other hand any $4$ sites have total degree at most $95-5q+a\le20+a$, as all degrees outside $A$ are at least $5$. The $4$ neighbours of a minimum row therefore force $a\ge5$ and $q=15$.
+
+The rows in $A$ have the same $4$ neighbours $B$ and the columns in $A$ the same $4$ neighbours $C$. Both sets are disjoint from $A$ since a nonzero entry on $A^2$ would fill that square. The submatrix with rows outside $A\cup C$ and columns outside $A\cup B$ has rank at most one by bordering minors as in \cite{comm2}. Every row and column of this submatrix is nonzero since its original degree exceeds $4$. Thus
+$$75\ge 8a+(11-a)^2,$$
+which excludes $a=5$. Hence $a=6$. All sites in $B\cup C$ have degree at least $6$, and the total excess over $5$ outside $A$ is $6$. Hence $|B\cup C|\le6$ and the total degree there is at most $36$. The conjugate transpose of a row in $A$ and a column in $A$ both belong to the projection range, with supports $B$ and $C$. They must be proportional by the projection trace estimate, so $B=C$.
+
+Write $D=T\setminus(A\cup B)$. The $2$ strips between $A$ and $B$, together with the full square $D^2$, leave just $2$ cells. Equal row and column counts imply that either one occurs in each direction between $B$ and $D$, or both occur on $B^2$. In the first case the projection trace on $B$ equals $(24+1)/25=1$, already exhausted by a unit vector supported exactly on $B$ obtained from a row of $A$. Hence the frame rows in $B$ are proportional and a nonempty strip from $B$ to $D$ must have at least $4$ cells. In the second case the matrix splits over $A\cup B$ and $D$. Its range on $A\cup B$ has dimension $2$, with an orthonormal basis $v,u$ where $v$ is supported exactly on $B$. Since the projection trace on $B$ is $26/25$, $u|_B$ is nonzero and perpendicular to $v|_B$. The matrix acts invertibly on this $2$-dimensional range by normality. Its compression to $B$ therefore has column span containing $v|_B$, since the $2$ restricted basis vectors are independent. It needs at least $4$ nonzero cells there, also impossible.
+
+Thus the minimum is at least $5$. Since $q\ge15$ and the degree sum is $75$, equality holds throughout.
+\end{proof}
+
+\smallskip
+\noindent\textit{$2$ triples on $14$ sites.} Here the mean degree exceeds $5$. We use both extremes, whose ranges are orthogonal and whose nonzero cells are disjoint.
+
+\begin{samepage}
+\begin{lemma}\label{lem:fourteen25}
+Suppose $N=25$. $2$ opposite rank-$3$ extremes cannot both meet the same set $T$ of $14$ sites and no others, with each row of $T$ seeing at least $2$ spectral labels of each extreme and all weights $25|V_{ia}|^2$ of these $6$ labels integral.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Write $X,Y$ for the $2$ normal leading matrices, taking the inverse adjoint at the lower end. Their cell supports are disjoint and their ranges are orthogonal. For either matrix, write $P$ for the projection onto its range and $b_i=25P_{ii}$ for its degrees, summing to $75$. As in Lemma~\ref{lem:triple25}, sites supporting $r$ independent range vectors have total degree at least $25r$. A site set whose spectral frame rows have rank $r$ has total degree at most $25r$. In particular, each class of proportional frame rows has total degree at most $25$. Throughout, the frame consists of the $3$ columns of $V$ belonging to the matrix under consideration.
+
+Each degree is at least $2$, and the sum of the degrees of the $2$ matrices at a site is at most $14$ by disjointness. Hence a degree of $2$ is impossible, since its neighbours would have total degree at most $24$. Neither matrix can have an isolated full square block of rank $1$ on $5$ sites. Indeed, its unit range vector has equal moduli on those $5$ sites since all degrees there are $5$. In the spectral frame, this vector is an eigenvector with at least $2$ nonzero coefficients. The eigenvalue cannot be triple, since a scalar multiple of a projection on $14$ active sites would have $14$ nonzero diagonal entries and symmetric support, contrary to the odd cell count. The eigenvalue is therefore double. The squared moduli of its $2$ coefficients are $h/5,(5-h)/5$ for some $1\le h\le4$ by integrality on the $5$ sites. Each of the other $9$ frame rows is perpendicular to this coefficient vector. At least one of its first $2$ coordinates is nonzero, taking the double eigenspace first. Its $2$ integral weights there have ratio $(5-h):h$ and hence sum to at least $5$. Yet the double eigenspace has only $25$ units of weight on these $9$ sites, a contradiction.
+
+\smallskip
+\noindent\emph{A minimum degree of $3$ or $4$.} Suppose this occurs in $X$ and denote the minimum by $m\in\{3,4\}$. Any $2$ minimum rows are proportional, and the same applies when replacing either by a column, regarding a row as its conjugate transpose. Indeed $2$ independent such vectors would be supported on at most $2m$ sites, whose degree sum is at most $75-m(14-2m)=51$. If the supports intersect, their union has degree sum less than $50$. If they are disjoint, each support has degree sum at least $26$, because equality at $25$ would force proportional frame rows there, and $m$ equal integer degrees cannot sum to $25$. This also gives a contradiction.
+
+Let $A$ be the set of $a$ minimum sites and $B$ their common set of $m$ neighbours for both rows and columns. Put $L=T\setminus B$. The frame rows on $L$ lie in a plane since a row of $A$ vanishes there. For any row outside $A$, the zeros in $L$ lie in a single proportionality class. Indeed its vanishing condition and that of a row in $A$ give $2$ independent linear conditions on the frame vectors, since the $3$ spectral coefficients of $X$ are nonzero.
+
+If $m=4$, then $a\ge5$. Otherwise every class has size at most $5$, and each row outside $A$ has at least $5$ neighbours in $L$. This would give degree sum at least $50$ on $L$, whereas $B$ has degree sum at least $26$. If $m=3$ then $a\ge4$. To verify this suppose $a\le3$. A row of degree $4$ together with a minimum row would give $2$ independent vectors on at most $7$ sites. The remaining at least $7$ sites have degree sum at least $28-a\ge25$. Equality is necessary and would leave a single frame direction on exactly $7$ sites of total degree $25$, impossible. Thus all degrees outside $A$ are at least $5$. The total degree on $L$ is at least $55-2a$ and at most $49$. This forces $a=3$ and $A\subset L$. The strips between $A$ and $B$ and the full square on the other $8$ sites would already use $18+64$ cells. To see fullness, the submatrix on the other sites has rank at most one by bordering minors with a row and column in $A$ and a row and column in $B$ as in \cite{comm2}, and none of its rows or columns vanishes since its sites have degree exceeding $3$.
+
+Hence $a>m$, so $A\cap B=\emptyset$. Write $D=T\setminus(A\cup B)$ and $k=14-a-m$. The same bordering argument shows that $X$ fills $D^2$. There is at least one cell of $X$ in each direction between $B$ and $D$, since otherwise equal row and column counts would leave an isolated rank-one block, necessarily on $5$ sites by the projection trace. Also $X_{B,B}\ne0$. Indeed the frame on $B$ has rank at least $2$ by its degree sum, so it cannot be orthogonal to itself under the nonsingular diagonal form of the spectral coefficients.
+
+We now use $Y$. A zero rectangle in $Y$ implies that the $2$ corresponding frame ranks sum to at most $3$ by the nonsingular diagonal form. Thus its frame rows on $D$ are proportional, since $Y_{D,D}=0$. Its frame on $B$ has rank at least $2$. Otherwise $Y_{B,B}$ would vanish since it cannot be full, and $Y_{B,D}$ would have to be full since $Y_{B,A}=0$. This conflicts with $X$. Consequently the frame of $Y$ on $A$ has rank $1$. The square $Y_{A,A}$ must vanish, since fullness would force an isolated block. Indeed the strips between $A$ and $D$ are full or empty by proportionality, and fullness together with the square would give $a(a+k)>25$. An isolated block must have $a=5$ by the projection trace, already excluded. Therefore $Y$ fills both strips between $A$ and $D$, and $ak\le25$. It must also have a cell from $B$ to $D$, since otherwise its frame on $B$ would be orthogonal to the $2$ independent directions on $A,D$ under its nonsingular diagonal form. These directions are independent by the full strips and zero diagonal blocks. As $X$ has a range vector supported exactly on $B$, orthogonality forces each column of $Y$ meeting $B$ to have at least $2$ nonzero entries there. Thus $Y_{B,D}$ contains at least $2$ full rows. This gives $(a+2)k\le25$ by counting the degrees on $D$.
+
+But $m+1\le a\le\lfloor25/m\rfloor$. For $m=3$, $4\le a\le8$ and $(a+2)(11-a)\ge30$. For $m=4$, $5\le a\le6$ and $(a+2)(10-a)\ge32$. Both are impossible.
+
+\smallskip
+\noindent\emph{Minimum degree $5$.} Both matrices now have minimum degree $5$ since their degree sums are $75$. Choose a largest proportionality class $A$ of degree-$5$ rows of $X$ and let $B$ be its $5$ column neighbours. If $|A|\le4$, every frame class has size at most $4$. As before, each row outside $A$ meets at least $5$ of the $9$ sites outside $B$. Thus the degree sum on $B$ is at most $25$, forcing equality. The frame on $B$ then has rank $1$, giving $5$ proportional degree-$5$ rows, a contradiction.
+
+Hence $|A|=5$. The square on $A$ vanishes by the exclusion of an isolated rank-one block. The $5$ row neighbours $C$ of the columns of $A$ are also disjoint from $A$. The frame of $Y$ on $A$ has rank at least $2$. If it had rank $1$ its square there would vanish for the same reason, leaving at most $4$ sites outside $A\cup B$ available in each of these rows. The zero rectangles $A\times B$ and $C\times A$ of $Y$ force its frame rows on $B$ to be proportional and likewise those on $C$. These sets intersect since $|T\setminus A|=9$. Their common frame direction permits only $5$ sites, so $B=C$. But then $Y_{B,B}=0$ by the same isolated block argument, and its rows in $B$ can use at most $4$ sites outside $A\cup B$. This concludes the proof.
+\end{proof}
+
+\smallskip
+\noindent\textit{$7$ phases.} We can now return to the conditional problem.
+
+\begin{samepage}
+\begin{theorem}\label{thm:seven25}
+At $N=25$, $7$ residual labels whose phases are pairwise algebraically independent over the original field have conditional deficit at least $5$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Suppose the degree is $3$, the largest value allowed by Theorem~\ref{thm:eleven25}. Every pair remains independent over the field fixing the complement since the other $5$ cost at least $4$. By the $7$-label estimate of \cite{comm2}, each active row sees at least $5$, since $25$ is not $4$ times a square. Moreover at most $2$ distinct missed pairs occur. If $T$ is the set of active sites, $q=|T|\ge14$ since $q^2\ge25\cdot7$.
+
+If some row sees just $5$ labels, let $A$ consist of them. They have degree $3$ since the remaining $2$ cannot move after adjoining them. Every active row meets $A$ in at least $3$ labels and hence in at least $4$ by Proposition~\ref{prop:nine25}. Thus any $2$ missed pairs intersect, and no label in $A$ shares a proper support with another label. If every active row sees at least $6$, take all $7$ as $A$, with the same property.
+
+Choose any label as the middle of a basis of $3$, extending it on both sides by labels from $A$. This is possible since $A$ has degree $3$. Give the basis the exponents $2,1,-1$. Neither extreme can be a pair with full support $T$. Indeed, by the degree count in Proposition~\ref{prop:nine25} such a pair requires $q=14$ and minimum degree $2$, since $50-3(14-3)<25$. Its $2$ neighbours at a minimum row have total degree at least $25$, so at least one site has degree at least $13$. The opposite extreme must miss this site. Otherwise its degree there would be at least $2$, since degree $1$ would force a projection diagonal of one at a neighbour, impossible in the presence of the full pair. This would exceed the $14$ available cells. Hence the opposite extreme consists of exactly $2$ labels, both outside the basis. Indeed they have identical proper supports and hence lie outside $A$. They cannot include the prescribed middle label, whose exponent is strictly between the $2$ chosen ends. The site missing those $2$ sees all $5$ remaining labels, including the basis labels not in the full pair. At most one basis label belongs to the full pair. Therefore at least $2$ distinct further nonconstant levels are visible at this site. Each contributes at least one cell within $T^2$, again impossible.
+
+Each side now requires at least $2$ nonbasis labels at or beyond its outermost selected level, since a pair tied with the outermost label could have neither proper nor full support. With just $4$ nonbasis labels available, both sides use exactly $2$. They cannot both be strictly beyond an outermost chosen level, since a row missing such a pair would see the chosen level as its unique local extreme. A single label strictly beyond the selected end would also be a unique extreme. Thus both ends are triples meeting every row of $T$, and the middle basis label is a singleton. As the middle label was arbitrary, the row counts give integral weights for all $7$ labels.
+
+Every active row sees at least one label of each triple, hence at least $2$ by local uniqueness. Lemma~\ref{lem:fourteen25} excludes $q=14$, and Lemma~\ref{lem:triple25} now gives $q=15$, with both triples of degree $5$ throughout. All missed pairs contain a common label, which can be chosen arbitrarily if there are no pairs. The $6$ other labels therefore have at most $15$ misses altogether. One of them occurs at least $13$ times. Choose it as the middle basis label. It is the singleton immediately following the upper triple, contradicting Proposition~\ref{prop:nine25}.
+\end{proof}
+
+\begin{samepage}
+\begin{theorem}\label{allthirteen}
+At order $25$, the conditional deficit of any $M$ nonminimal labels satisfies
+$$M-d_J\ge\min\left\{\left\lceil \frac{M}{2}\right\rceil,7\right\}.$$
+Consequently the conditional half bound holds through $14$ labels.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+By Theorem~\ref{thm:eleven25} and the tower rule it suffices to exclude a list of $13$ with conditional degree $7$. Such a violation is minimal, so its phases are pairwise independent over $K$. The analysis of the smallest visible set in \cite{comm2} leaves minimum row sizes $6$ and $10$, with $10$ possible only at $4$ times a square. At $6$ the visible phases have degree $4$ over the field fixing the exterior of the $13$. Adjoining them leaves degree $3$ on the $7$ omitted phases, contrary to Theorem~\ref{thm:seven25}.
+\end{proof}
+
+\begin{samepage}
+\begin{corollary}\label{cor:log25}
+Let $X$ be the irreducible algebraic locus of a list of $M$ nonminimal phases over the field fixing its complement in order $25$. Then
+$$\bar\kappa(X)\ge d_J-\frac{M}{2}+\frac{13}{2}\ \ge 7$$
+whenever the transcendence degree $d_J$ exceeds $M/2$.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+Theorem~\ref{allthirteen} gives the half bound for every size below $15$. Apply the stabilizer estimate of \cite{comm2} with $L=15$. This estimate uses the formula of Vojta \cite{vojta} for the logarithmic Kodaira dimension in terms of the stabilizer. A positive excess of the integer $d_J$ over $M/2$ is at least one half.
+\end{proof}
+
+\section{Counting supports at order 36}\label{sec:rank36}
+
+We now take $N=36$. The symmetric table has dimension $21$. The general bound in \cite{comm2} leaves $6$ more dimensions to investigate. Our aim is to exclude the top $4$. We first bound how many singleton labels can have discrepancies in a space of given dimension. We will then use these bounds just once, for all $4$ dimensions together.
+
+As in Lemma~\ref{lem:maskrank}, take $s$ nonminimal singleton labels satisfying the strict half property over a field containing the eigenbasis and the masks. Put
+$$T=\bigcup_a T_a,\qquad L=\operatorname{span}\{D_a\},\qquad L_i=\operatorname{span}\{D_a:V_{ia}=0\},\qquad r=\dim L.$$
+Recall that $D_a=P_a-Y_a$ has the same nonzero rows and columns as $P_a$. Thus every matrix in $L_i$ has row and column $i$ zero. Conversely, if $D_a$ belongs to $L_i$ then $V_{ia}=0$. In particular $L_i$ is proper for $i\in T$. We call it the missing space of row $i$, and call a row full when it sees all the labels.
+
+Suppose $L_i+L_j=L$. Write each $D_a$ as a sum of a matrix with row $i$ zero and one with column $j$ zero. This gives $(D_a)_{ij}=0$ for every $a$. If both rows see $a$ we have
+$$(Y_a)_{ij}=(P_a)_{ij}=V_{ia}\overline{V_{ja}}\ne0.$$
+The masks are disjoint, so there can be at most one such $a$. In particular this applies whenever $L_i,L_j$ are distinct hyperplanes in $L$, since their sum is then $L$.
+\begin{samepage}
+\begin{lemma}\label{lem:proportional}
+In the setting of Lemma~\ref{lem:maskrank} at any order, suppose the rows of a nonempty set $W$ have the same missing hyperplane in the span of the discrepancies. Let $A$ be their common set of visible labels, with $k=|A|\ge5$. Let $E$ be the set of sites seeing all of $A$. Suppose that at least $3$ labels in $A$ have their supports contained in $E$. On $W$ the restrictions of at least $k-1$ of the columns in $A$ are proportional. In particular the restriction to $W$ of the complete list of columns under consideration has rank at most $2$. Furthermore
+$$2|E|-2\le N$$
+if this restriction has rank $2$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Restrict the matrices in $L$ to the rows in $W$. Every matrix in the common missing hyperplane becomes zero, so the restricted matrices span at most a line. Each $D_a$ with $a\in A$ is nonzero there. Choose one nonzero matrix $(d_{ij})$ on the line and write $c_a\ne0$ for the corresponding coefficients. Thus $D_a(i,j)=c_a d_{ij}$ for every $a\in A$. Fix $i,i'\in W$ and take any $j\in E$. The $2$ values $d_{ij},d_{i'j}$ are nonzero, because all the projection entries in question are nonzero and at most one mask can occur at a cell. Moreover
+$$\frac{V_{ia}}{V_{i'a}}=\frac{d_{ij}}{d_{i'j}}$$
+except possibly at the $2$ labels whose masks occur at $(i,j)$ or $(i',j)$. Since $2(k-2)>k$, the quotient on the right is independent of $j$. If a label fails the equality, its mask must occur at one of these $2$ cells for every $j\in E$. $2$ failing labels would therefore occupy both cells at every $j\in E$. But a third label supported in $E$ must have a nonempty mask on row $i$ within $E$, a contradiction.
+
+Thus every pair of rows has at most one exceptional ratio. Fix one reference row and normalize the others by their respective common ratios to it. $2$ normalized rows cannot differ from the reference in different single positions, since they would differ from each other in exactly those $2$ positions while agreeing in all $k-2\ge3$ others. This proves the proportionality assertion. If the rank is $2$, some $2$ rows have an exceptional ratio, so they are distinct. The exceptional mask has at least $|E|$ cells on these $2$ rows and at least one on each of the other $|E|-2$ rows in $E$. It has exactly $N$ cells in all.
+\end{proof}
+
+We first treat the small ranks. The argument for rank $3$ illustrates the use of the conditional results of \cite{comm2}. By fixing $2$ freely chosen labels we get a problem on $13$ labels and hence a restriction on every pair in the original list.
+
+\begin{samepage}
+\begin{lemma}\label{rankthreetight}
+For $r=0,1,2,3$ the respective upper bounds on $s$ are $0,3,7,14$. $2$ labels on a single discrepancy line have common support of size at most $20$. For $3$ labels on a line the support has size $12$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+No discrepancy is zero. At each subsequent rank we may take exactly one more label than the proposed bound, retaining a basis. For $4$ on a line or $8$ in a plane, Lemma~\ref{lem:maskrank} gives a fibre of dimension $2$ or $4$ respectively. As in Lemma~\ref{lem:lowrank}, choose a point there realizing this degree over the fixed exterior, keeping every pair independent over the original field. The $4$-label estimate of \cite{comm2} excludes the former. The $8$-label estimate there would require a support of size $q$ with $q^2=8\cdot36$, impossible.
+
+For $15$ labels of rank $3$ the same lemma gives a fibre of dimension $9$. Choose a point of conditional degree at least $9$. Fixing any $2$ more phases leaves $13$ labels of degree at least $7$. By the minimum row result of \cite{comm2} some row sees exactly $6$ of these $13$, since the alternative of $10$ requires $N\ge100$. Originally every active row saw at least $15-7=8$ labels. Thus the chosen pair lies in a visible set of size $8$. The $7$ missed labels span a plane, by the rank-one bound. Distinct such visible sets meet in at most one label, so $3$ would require at least $3\cdot8-3>15$ labels. Yet $2$ sets of size $8$ cannot cover all $\binom{15}2$ pairs. This proves the rank-$3$ bound.
+
+Finally, proportional discrepancies have identical supports by Lemma~\ref{lem:maskrank}. For a pair take a dependence with both coefficients nonzero, giving
+$$X=c_1P_1+c_2P_2=c_1Y_1+c_2Y_2.$$
+On its $q$ sites the row and column degrees agree and sum to $72$ in each direction. The minimum $b$ is at least $2$ by the mask counts. The projection onto the $2$ columns has diagonal equal to the degrees divided by $36$. Its trace on the neighbours of a minimum row is at least one, since the adjoint of that row lies in its range. Thus $36\le72-b(q-b)$. For $q\ge21$ we have $b=2$ or $3$, both impossible. For $3$ on a line the fibre is an arc on which all $3$ phases move, as in Lemma~\ref{lem:lowrank}. The $3$-label classification of \cite{comm2} gives $2\sqrt{36}=12$ sites.
+\end{proof}
+
+We pass to the higher ranks. It will be helpful to keep track of the difference between the rank on one row and the rank of the whole system.
+\begin{samepage}
+\begin{proposition}\label{prop:refinedrank}
+With the hypotheses above, the following bounds hold for $r\le6$.
+$$\begin{array}{c|rrrrrrr}
+r & 0&1&2&3&4&5&6\\ \hline
+s\text{ at most}&0&3&7&14&20&25&33
+\end{array}$$
+All the bounds apply also to subsets satisfying the same rank conditions.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+By Lemma~\ref{rankthreetight} we can start with rank $4$. All hypotheses pass to subsets. At each rank it therefore suffices to exclude one more than the proposed upper bound, using the preceding ranks if a subset has smaller rank. We write $q=|T|$. The compression to $T$ has squared Hilbert-Schmidt norm $q^2/36\ge s$. For each active row $i$, put $k_i$ equal to its visible count, $j_i=\dim L_i$ and $P_i=\sum_a|V_{ia}|^2$ on the chosen labels. We shall use
+$$k_i\le 5+4(r-j_i),\qquad 6P_i\ge k_i-4(r-j_i),\qquad 36P_i\le q,\qquad \sum_iP_i=s.$$
+Indeed restriction to row $i$ kills $L_i$. The trace estimate and Lemma~\ref{lem:stricttrace} give the first $2$ inequalities, with $k_i\le6$ sufficient for row rank zero. The third counts disjoint mask cells in $T$. In the last $2$ cases even the weaker bound of $15$ at rank $3$ suffices.
+\smallskip
+\noindent\emph{Rank $4$.} Suppose $s=21$. Rows with $j_i=1,2$ are impossible since their lower counts $18,14$ exceed $17,13$. Let $f$ be the number of full rows. Each other row misses a hyperplane and sees between $21-14=7$ and $9$ labels. Group these rows into $c$ classes with visible sets $A_b$, of sizes $k_b$. We have $1\le c\le4$. Indeed common supports are impossible, and among $5$ different sets each would have a label exclusive to it among the $5$, yielding $5$ independent discrepancies by evaluation. The functionals with kernels the distinct missing hyperplanes are independent by the same argument.
+
+If $c=4$, no label is missed by all $4$ classes. Those exclusive to any one class lie on a single discrepancy line. Thus $s\le4\cdot3+\binom42=18$, impossible. For $c\le3$ each class has at least $7-(c-1)\ge5$ labels occurring only there and on full rows. By Lemma~\ref{lem:proportional} the restriction rank $R_b$ on the $w_b$ rows of a class is at most $2$. The row rank gives $21\le f+\sum_bR_b$, so $f\ge15$. At a full row $6P_i\ge5$, whence $q\ge30$. Elsewhere $6P_i\ge k_b-4\ge3$. Consequently
+$$126=6\sum_iP_i\ge5f+3(q-f)=2f+3q,$$
+so $f\le18$. On a class the sum of the $P_i$ is at most $R_b$ by the isometry, hence $w_b\le 2R_b\le4$. Now $30\le q\le f+12\le30$ forces $f=18$, $c=3$ and every $w_b=4$, $R_b=2$. But the set $E$ in Lemma~\ref{lem:proportional} then contains $18+4$ sites, exceeding $19$.
+
+\smallskip
+\noindent\emph{Rank $5$.} Suppose $s=26$. Use linear functionals on the $5$-dimensional space $L$. Let $J_i$ consist of those vanishing on $L_i$. In particular taking any entry of row $i$ gives such a functional. The $J_i$ span the whole dual, since the intersection of the $L_i$ is killed by every row evaluation. Write $A(J)$ for the labels detected by some functional in $J$. Thus $A(J_i)$ is exactly the visible set at $i$, and $A(J+J')=A(J)\cup A(J')$. By the preceding ranks a subspace of dimension $1,2,3,4$ detects at least $6,11,19,23$ labels respectively. The upper bound $5+4\dim J_i$ leaves only lines and planes for the $J_i$. For $2$ such row spaces with zero intersection their visible sets meet in at most one label, since the missing spaces then span the discrepancy space.
+
+Here is a general observation. On any subset of labels of discrepancy rank $b$, if the restrictions of the row spaces $J_i$ all have dimension at most one, then the subset has size at most $3b+\binom b2$. Indeed the restricted lines span the dual of the smaller discrepancy space. $2$ distinct restricted lines see at most one common label by the same missing-space argument, applied to the restricted set. In this argument the restricted missing space can be taken to be the kernel of the restricted line, since row and column evaluation both kill it. Choose $b$ independent lines. At most $3$ labels can be seen by just one specified line, since their discrepancies then belong to a single line. Every other label is counted by at least one pair. In particular at rank $5$ there must be a plane.
+
+$2$ row planes cannot have zero intersection. Otherwise their sum has dimension $4$, so at most $3$ labels are missed by both. A row space outside their sum, meaning one not contained in it, cannot be disjoint from both planes, since it would then see at most $5$ labels. It must be a plane meeting one in a line and disjoint from the other. Its sum with the first plane would detect at most $13+1+3=17$ labels in dimension $3$, a contradiction.
+
+If there are $2$ distinct planes their intersection is a line $L$ and their sum a $3$-dimensional space $D$. Any other plane outside $D$ must contain $L$ by intersecting both. If such a plane occurs then all planes inside $D$ also contain $L$, by intersecting the outside plane. Here $L$ detects at most $13+13-19=7$ labels. On the at least $19$ labels missed by $L$, of discrepancy rank at most $4$, all row spaces restrict to dimension at most one. This contradicts the general observation, which allows at most $18$.
+
+If there is just one distinct plane, complete it to a spanning family by $3$ row lines. At most $7$ labels are seen only by the plane, at most $3$ only by each line, and at most one by each pair of spaces. This gives at most $7+9+6=22$. Finally suppose there are $2$ distinct planes and all planes lie in $D$. The set of labels missed by $D$ has size at most $7$. Each row line outside $D$ sees at least $4$ of these, since it sees at most $2$ among those detected by the $2$ spanning planes. There must be $2$ distinct outside lines to span the dual. There cannot be $3$, since $3$ would see at least $12-3=9$ of the $7$. Each outside line therefore has at least $3$ labels seen only by its own rows. Each such class of rows has size at least $\lceil6\sqrt3\rceil=11$ by compression. The $2$ lines together detect at most $7+4=11$ labels, leaving at least $15$ orthonormal spectral vectors supported on the other at most $14$ sites. This is impossible.
+
+\smallskip
+\noindent\emph{Rank $6$.} If $s=34$, a row space of dimension $2,3,4,5,6$ would detect at least $14,19,27,31,34$ labels respectively, exceeding $5+4\dim J_i$. Thus every row space is a line. The general observation gives $s\le18+15=33$.
+\end{proof}
+
+\section{From the rank bounds to one relation}\label{sec:budget}
+
+The question is now whether the spectral list can have degree at least $24$. The $36$ eigenvalues can then lose at most $12$ independent parameters. We shall count this loss in $2$ ways. First remove sets which cost at least half their size, so that the rank estimates of the previous section apply. Next fix all parts except the ordinary singletons and repeat the operation on these. The difference between the $2$ counts measures how much the parts depend on each other.
+
+Fix a common eigenbasis and maximize the degree of the spectrum over its field. Write the maximum as $36-D$. We need consider only $D\le12$. Multiplying all phases by a fresh common scalar cannot decrease the degree, so maximality makes it unchanged. The $g\le6$ minimal phases can be chosen independently since their squares are disjoint. They can then be reset to one when fixing them. The residual degree is exactly $36-g-D$ and a common scaling of the residual phases makes each transcendental.
+
+As in Section~\ref{sec:reduce25}, remove $a$ residual labels at cost $u$ until the strict half property holds. With $m=36-g-a$ and $C=D-u$ the remaining list has degree $m-C$. If $u>0$ then $u+1\le a\le2u$, since the initial list has no constant coordinate. We must have $m>12$, since otherwise the half bound of \cite{comm2} gives $D\ge(36-g)/2>12$. Hence $C\ge6$ by the same estimate, and
+$$6\le D\le12,\qquad 0\le u\le D-6.$$
+Group any fixed contribution as index zero, writing $\varepsilon=1$ when it occurs and zero otherwise. Scale by a fresh phase, as before. This adds exactly $\varepsilon$ to the degree by maximality when there is no fixed label, and by recovery of the new phase otherwise. Write $\ell$ for the number of independent linear relations on this list, $h$ for the number of parts, $t$ for the sum of their degrees minus their joint degree, and $j$ for the number of ordinary singleton parts.
+
+After fixing all other parts, remove sets of singletons at cost at least half their size until the strict half property holds again. Let $v$ be the cost of this second operation, $s$ the number of survivors and $r$ their discrepancy rank. As in the $2$ selections of \cite{comm2}, restriction of relations to the ordinary labels is injective, and every discrepancy row on singleton labels is the restriction of a relation. Each independent affine equation and its conjugate give $2$ independent differential conditions on the phases left by either selection. Thus
+$$2\ell\le C,\qquad r\le\ell,\qquad v+2r\le t,\qquad j-2v\le s\le j-v.$$
+Indeed the loss between the singleton parts and their complement is the conditional deficit of the singletons. After the second selection the remaining equations have rank $r$. The masks belong to the initial field, so the rank bounds hold at both stages.
+
+For comparison, if we retain only the weaker consequence $s\ge m-7C/2+2\ell+5r$ of the count below, the programs \texttt{order36.py} and \texttt{rank\_profiles.py} check the successive coarser estimates. With $15$ allowed at rank $3$, \texttt{budgets.cu} and \texttt{budgets.py} give the counts $34,5,0,6,1,1,4$ at deficit $12$ for ranks zero through $6$. We use the full count in the proof.
+\begin{samepage}
+\begin{theorem}\label{minimal23}
+A list of degree at least $24$ at order $36$ must have degree exactly $24$. There are no minimal columns. After independent common scaling the first selection is empty, the list has exactly one linear relation up to multiples and $1\le t\le3$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+\noindent\emph{The integer reduction.} Write
+$$B=(0,3,7,14,20,25,33),\qquad Q(j)=\left|\{b\in\{1,2,4,5,9,11\}:b\le j\}\right|.$$
+The rank bounds apply to the $j$ labels as well as the $s$ survivors, so $j\le B_\ell$ and $s\le B_r$, indexing from zero. The conditional deficit of the $j$ labels is at least $Q(j)$ by the $2$-label exclusion and the bounds through $12$ labels in \cite{comm2}. When the singleton set is the whole list the same bound is immediate from $C$. Put $p=\max(Q(j),v+2r)$. The product inequality and the count of internal parts in \cite{comm2} give
+$$p\le t\le C,\qquad L=m-3C+2\ell+2t\le h-\varepsilon\le j+t-p+\left\lfloor\frac{C-t}{2}\right\rfloor.$$
+Indeed the loss on the complement of the singleton set is at most $t-p$. Thus at most $t-p$ parts there fail to be internal. The internal nonsingletons away from zero cost at least $2$ apiece. Using $j\le s+2v$ and $p\ge v+2r$ gives the weaker inequality quoted above. We recall several refinements to make the small enumeration transparent.
+
+\begin{itemize}
+\item For $t=0$ we require $6L\le C$. For $t=1$ we require $3(L-j)\le C-t+2(t-p)$. Indeed an ordinary nonsingleton part avoiding zero, of individual cost $e$, has size at least $2e+1$ by the strict half property and conditional deficit at most $e+t$. At $t=0$ use the $12$-label estimate of \cite{comm2}. At $t=1$ cost zero is impossible by the conditional $2$-label bound, and cost $2$ by the estimate for $5$ and $6$ labels there. A part of cost one is noninternal by the internal part estimate there, so at most $t-p$ such parts can occur.
+\item If $\ell=0$ and there is no grouped label, any internal part forces the entire list to form one part by the row lemma of \cite{comm2}. Indeed a row meeting an internal part sees only that part by linear independence on its diagonal cell, and every other row shares a label with it. Otherwise in this ungrouped case $h\le t$. When $j=m$ necessarily $t=C$. If $t=C=v+2r$, no independent nonsingleton part can remain by the splitting estimate in \cite{comm2}. When there is no zero label we cannot have $j=m-1$.
+\item For $g>0$ put $R_0=\max(0,5-\min(\lfloor a/g\rfloor,\lfloor a/2\rfloor))$. The proof of Proposition~\ref{prop:minimal25high} gives $R_0\le\ell$ and excludes $g=2$, $a=2(5-\ell)\ge4$. Indeed the $2$ orthogonal spaces supported on the $2$ squares would exhaust the deleted space, forcing the block between the squares to have squared norm at least $a/2>1$.
+\item If $g>0$ and $\ell=R_0$, the outer products on a maximizing square span all relation rows. Choosing $\ell$ independent restricted vectors makes their outer products diagonal by congruence, so every other restricted vector has at most one nonzero coordinate in this basis. This gives $\ell$ disjoint groups. The masks of ordinary singletons vanish on the square, since its entries belong to the fixed part. Thus on either singleton list the restriction of the discrepancies to this square already has rank equal to the number of groups met. All discrepancy rows are restrictions of relation rows, so no label lies outside the groups and each group gives one discrepancy line. Consequently $j\le3\ell$ and $s\le3r$. Also $2j\le3t$. Indeed after conditioning on the complementary parts the equations have disjoint supports on these groups. One label costs one differential rank, $2$ or $3$ cost at least $2$ by pairwise independence, and the costs add.
+\end{itemize}
+
+We have reduced the problem to a finite list of integers. In this list $D$ measures the loss of dimension, $\ell$ counts linear relations, $j$ counts the phases occurring alone in their parts and $t$ measures the dependence between parts. For each $D=6,\ldots,12$ run through $0\le g\le6$, $0\le u\le D-6$, the indicated $a$, $0\le\ell\le C/2$, $0\le j\le\min(m,B_\ell)$, $0\le v\le C$, $\max(0,j-2v)\le s\le j-v$, $0\le r\le\min(s,\ell)$ and $p\le t\le C$. Test the displayed inequalities and the refinements above. This finite enumeration is part of the proof. The programs \texttt{equality36.py} and \texttt{profile\_grid.py} perform it in $2$ different orders. They give no possibilities for $D<12$ and $31$ for $D=12$. Forgetting $v,s,r$ leaves the following $23$ possibilities.
+$$\begin{array}{cccc|l}
+g&u&a&\ell&(j,t)\\ \hline
+0&0&0&0&(0,0)\\
+0&0&0&1&(0,0),(0,1),(0,2),(1,1),(1,2),(2,2),(3,2),(3,3)\\
+0&0&0&2&(3,2)\\
+0&1&2&0&(0,0),(0,1),(0,2),(0,3)\\
+0&1&2&1&(3,2)\\
+0&2&4&0&(0,2)\\
+6&0&0&5&(3,2)\\
+6&0&0&6&(20,8),(25,10),(30,12)\\
+3,4,5&0&0&6&(36-g,12)
+\end{array}$$
+For example, take $D=12$, $g=u=0$ and $\ell=1$. The discrepancies of the $j$ singleton labels then lie on a line, so $j\le3$ by Proposition~\ref{prop:refinedrank}. If $t=3$ the table leaves only $j=3$. The enumeration gives necessary conditions. It remains to decide whether matrices satisfying them can exist.
+
+\smallskip
+\noindent\emph{Internal parts.}
+An internal part of cost $2$ avoiding index zero has no linear relation. Indeed if it has $n$ labels of linear deficiency $b$, the restricted square-space argument of \cite{comm2} gives
+$$2(n-2)-1\le2(n-b)-(n-2),\qquad 5\le n\le7-2b.$$
+Thus a relation would have $n=5$, $b=1$. It involves all $5$ labels, since a relation on $3$ or $4$ would give degree at most the number of terms minus $2$ by eliminating a phase and imposing its modulus, contrary to the strict half property. Eliminate the fifth phase. The other $4$ have degree $3$ and a linear form in all $4$ has fixed positive modulus. Any assigned cell involving all $4$ is proportional to this form by the proportionality result for affine forms in \cite{comm2}. A form involving fewer is proportional to one coordinate by independence of every proper subset of the $4$, from the same lemma. Thus the restricted square space just repeats the $5$ spectral values at the assigned cells. It has dimension at least $5$ by the product bound, so it is the whole space of such repeated values. This would split the part, as in the splitting argument there.
+
+In the rows with $(g,\ell,j,t)=(0,2,3,2)$ or $(6,6,20,8),(6,6,25,10)$ the lower bound on $h-\varepsilon$ equals $j+(C-t)/2$. The $j$ labels have conditional cost $t$ by $p=t$, so all remaining parts have additive degrees and are internal. Every ordinary nonsingleton part costs exactly $2$, and any part at zero has cost zero and is a singleton. Thus there is no relation supported on the complement of the $j$ labels, by the preceding paragraph and additivity. In particular restriction of all relations to the singleton list is injective.
+
+In the first case $2$ independent restrictions to $3$ labels leave no movement after the other parts are fixed. Indeed if one phase were transcendental, all $3$ would move by the $2$-label exclusion. They would be affine in that transcendental phase, so their unit moduli force zero constant terms. Thus the homogeneous coefficient rows of the $2$ restrictions would have a common kernel line defined over the original field containing the tuple of phases. This contradicts pairwise independence. Yet the conditional degree is $3-t=1$.
+
+In the other $2$ cases $s=j$ and $r=4,5$ respectively. Compression to any minimal square gives an outer product span of dimension $5$ or $6$. If $5$, the relations from that square remain independent on the singleton list. Thus $r\ge5$, and for $r=5$ the projection on that square is injective on the discrepancy span. $5$ outer product lines could then carry at most $15$ labels. If $6$, restriction to the singleton list instead gives $r\ge6$. This excludes both cases.
+
+\smallskip
+\noindent\emph{The minimal squares.}
+For $g=6$, $\ell=5$, $j=3$, the inequality $t\ge\sum_b\min(2,j_b)$ on the disjoint compression groups, with $j_b$ their singleton counts, forces all $3$ labels onto one line. On each of the $6$ squares they have nonzero proportional restrictions, because the compression equations span all relations. By the $3$-label classification in \cite{comm2} as applied in Proposition~\ref{prop:refinedrank} their common support consists of $4$ sign classes of size $3$. On each square the restrictions occupy a single sign class and at least $2$ sites by orthogonality to the minimal column. Disjointness of the squares would require $6$ classes.
+
+It remains for $g>0$ to treat $j=m=36-g$, $\ell=6$. All ordinary labels are singletons, their discrepancy span has dimension $6$ and the fixed part owns all minimal squares. Fix one such square. Its compressed outer products span at least $5$ dimensions. If they span $6$, choose a congruence taking $5$ independent restricted vectors to the coordinate vectors. The outer product space consists of the diagonal span and one further outer product $ww^*$. If $w$ has at least $3$ nonzero entries then the off-diagonal products determine every nondiagonal outer product up to proportionality. Indeed ratios of any $2$ nonzero coordinates can be read by comparing their products with a third one. This gives at most $6$ discrepancy lines, carrying at most $18$ labels. If $w$ has $2$ nonzero entries, the products in their coordinate plane have span of dimension at most $3$ and only $3$ additional axes occur. This allows at most $14+9$ labels. Both bounds are too small.
+
+Thus the $5$ nonzero restriction lines are orthogonal by the frame identity on the orthogonal complement of the minimal vector. Each group contains at least $5$ labels. Indeed each satisfies one homogeneous linear relation by compression, costing at least $2$, and the strict half property applies. The discrepancy span projects onto these $5$ outer product directions with kernel a line. At most $3$ labels project to zero. Each of the $5$ groups spans a plane of discrepancies containing this kernel, by the rank-one bound and its size.
+
+Consider any physical site on the square. If it saw all $5$ groups, it would see at least $m-3\ge27$ labels. When some label projects to zero its discrepancy spans the kernel, which row evaluation kills. The strict trace bound then allows at most $5+4\cdot5=25$ labels. If no label projects to zero, the site sees at least $30$ labels, exceeding $5+4\cdot6$. Thus the site misses an entire group, so row evaluation kills the kernel in every case. On each group it sees, the row discrepancies therefore have rank $1$.
+
+All masks avoid the square. Apply Lemma~\ref{lem:rankone} at this site within a visible group of $k\ge5$ labels. If the smallest mask row count were one, $P\ge5/36$ and hence $g$ in that lemma is less than $14$. With $c=30$ its refinement gives $k\le64^2/876<5$. Consequently each visible label uses at least $2$ cells in this row. Each restriction line has total weight $36$ over the square, since its squared restriction lengths sum to $1$. Its support thus has size at most $\lfloor36/(2\cdot5)\rfloor=3$. Yet the projections on the $5$ lines sum to the identity minus the minimal projection. Every off-diagonal entry of this sum is nonzero. $5$ supports of size at most $3$ cover at most $15$ unordered pairs, exactly the number required. Equality would require $5$ triples covering each pair once. At any site the $5$ incident pairs would then be partitioned into sets of $2$, impossible.
+
+\smallskip
+\noindent\emph{No minimal square.}
+The line $u=2,a=4$ in the table has $h-\varepsilon\ge6$ and at most $2$ noninternal parts. In particular there are $2$ ordinary internal parts, each of size at least $5$ by the strict half property and the cost-$2$ lower bound. Since $\ell=0$, every row seeing such a part has its diagonal cell assigned there, and cannot see any ordinary label outside that part by linear independence. The supports of the $2$ parts are thus disjoint and have at least $\lceil6\sqrt5\rceil=14$ sites each. Both strips between them can use only the $4$ frozen labels. Their area exceeds $36\cdot4$, the entire squared norm of those $4$ terms multiplied by $36$.
+
+Suppose now $u=\ell=0$. For any nonempty selection of physical rows let $b$ be the number of labels in their union and $c$ their deficit. We claim
+$$b\le3c+1.$$
+Indeed by the row product lemma of \cite{comm2} the local product partition has at least $b-3c+2t'$ parts, with $t'$ its own degree loss. If there is an internal part, every selected row seeing it sees only it by the diagonal argument, and every $2$ rows share a label by flatness. Thus there is one part. Otherwise there are at most $t'$ parts. This proves the claim. Since $c\le12-Q(36-b)$, substitution gives $b\le19$ or $b=36$.
+
+Call a row sparse if it sees at most $19$ labels. Any $2$ sparse rows share at least $3$ labels, since orthogonality rules out one and the fixed modulus of the corresponding cell rules out $2$ by pairwise independence. Thus their union has at most $35$ labels, hence at most $19$. The union of all sparse rows also has at most $19$. Indeed a minimal counterexample with $k\ge3$ rows and union size $b$ has at least $b-19$ private labels in each row, so $k(b-19)\le b$, excluding $b=36$. After adjoining this union the remaining labels have common support. By the $2$-color bound of \cite{comm2}, the total deficit is at least
+$$\frac{b-1}{3}+\frac{36-b}{2}>12,$$
+also valid when $b=0$.
+
+There is one further exclusion when $u=0$, $\ell=1$. Suppose $t=0$. There are exactly $2$ parts, each internal, of cost $6$ and size at least $13$. By additivity, the unique relation is supported in one part $B$, leaving the other part $A$ linearly independent. The $2$ spectral sums have disjoint cell supports by internality and additivity. Indeed on a cell assigned to either part, the contribution of the other would otherwise give a nonzero common element of the $2$ fields, hence a constant. Independent common scaling then forces it to vanish.
+
+Call rows seeing both parts mixed. An $A$-only and a $B$-only row cannot coexist by flatness. At a mixed row the diagonal cell belongs to $A$ by independence. Thus the squared moduli of the $B$ frame row are proportional to the coefficient vector of the unique relation in $B$. In particular all mixed rows have the same nonempty support within $B$. $2$ mixed rows share an $A$ label precisely when their $B$ vectors are proportional. Indeed sharing an $A$ label is equivalent to vanishing of the $B$ contribution in their cell. This vanishing means that the coordinatewise products of the $2$ $B$ vectors, with the second conjugated, lie on the relation line, which gives proportionality by the diagonal identities. Between different classes of proportionality the $B$ vectors are orthogonal by row orthogonality.
+
+If an $A$-only row occurs, all sites seeing $B$ are mixed. Their number $b$ is at least $\lceil6\sqrt{13}\rceil=22$ by compression. In a class of size $n$ the $B$ projection has trace $1$, since the row directions of distinct classes are orthogonal. Each such row has $b-n$ cells in $B$, so $n(b-n)=36$. The factor pairs of $36$ have no sum between $22$ and $36$. If there is no $A$-only row, take any mixed class, which exists since $A$ is nonempty. Its $B$ projection trace is at most one, and each of its rows has $36-n$ cells in $B$. Thus $n(36-n)\le36$. For $n=1$ its $A$ labels would have support one, and for $n\ge35$ the $B$ frame has rank at most $2$. This excludes $t=0$.
+
+Finally consider $u=1$, $a=2$. For $\ell=0$ and a collection of rows, at most $2$ ordinary internal parts can occur. Indeed a row seeing such a part sees only it among the ordinary labels by the diagonal argument. Representatives of distinct internal parts therefore have pairwise orthogonal restrictions to the deleted $2$-dimensional space by row orthogonality. If there are at least $2$, these restrictions must be nonzero by flatness. Applying the row product lemma of \cite{comm2} with the fixed contribution grouped thus gives $b\le3c+2$ for the ordinary union, and $b\le3c+1$ on a single row. With $c\le11-Q(34-b)$ this gives $b\le17$ or $b=34$, and $b\le16$ in the first case for one row. $2$ sparse rows cannot cover all $34$ labels. The same private-label argument as before bounds the full sparse union by $17$. The remaining labels have common support and the deficit is at least $(b-2)/3+(34-b)/2>11$, impossible.
+
+For $\ell=1$ the enumeration gives $j=3$, $t=2=p$. Hence all other parts are internal and at least $4$ ordinary nonsingleton parts occur by the lower bound on $h$. The singleton discrepancies lie on one line, so they have common support $T$ of size $12$. At any cell outside $T^2$ the expression in the assigned part equals the original spectral expression coefficient by coefficient. Indeed their difference is a relation, with zero coefficients on the singletons, while the unique relation has nonzero restriction there by the discrepancy rank. Consequently at a row outside $T$ the diagonal can see ordinary labels from only one part. By the same orthogonality argument at most $2$ ordinary parts occur outside $T$. Any remaining ordinary nonsingleton part would have at least $5$ orthonormal columns supported in $T$, exceeding the compression bound $12^2/36=4$.
+
+The remaining possibilities have $g=u=0$, $\ell=1$ and $1\le t\le3$. This proves the theorem.
+\end{proof}
+
+\section{Relations between parts}
+
+We have reduced the problem at order $36$ to one linear relation among the eigenvalues. The relation might be confined to a single part, or it might link several parts. To distinguish these possibilities we must keep track of the entries of the matrix as well as of its eigenvalues.
+
+For a part $b$ let $E_b$ be the space spanned over the algebraically closed, conjugation-stable field $K$ by its eigenvalues and the entries assigned to it. For example, take an entry $U_{ij}$ assigned to part $c$. Write $A_b$ for the eigenvalue indices in part $b$. The spectral decomposition gives
+$$\sum_b g_b=0,\qquad g_b=\sum_{a\in A_b}V_{ia}\overline{V_{ja}}z_a-\mathbf1_{\{b=c\}}U_{ij}\in E_b.$$
+If each part already gives the correct contribution to this cell, all $g_b$ vanish. Otherwise the nonzero terms must cancel across parts. We study all relations $\sum_b g_b=0$ with $g_b\in E_b$ and call a part involved when some relation has $g_b\ne0$ there.
+
+\begin{samepage}
+\begin{lemma}\label{coupling}
+For any subcollection of the parts, write $t'$ for the sum of its individual degrees minus the degree of its union. Use the common independent scaling as above.
+\begin{enumerate}
+\item If $t'\le1$, at most $2$ parts in the subcollection are involved in relations within it.
+\item If $t'=2$ and at least $5$ parts are involved, the space of relations between the spaces in this subcollection has dimension $1$ over $K$.
+\end{enumerate}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+We first separate the common phase of each part from the ratios within it. Choose one eigenvalue $y_b$ in each part. Form the field $L$ over $K$ generated by the ratios of all entries, spectral and assigned, to their own $y_b$. Conjugation preserves it since the squared moduli belong to $K$. The ratios from one part have degree $d_b-1$. Indeed assigned cells are algebraic over that part's spectral field by the row product lemma of \cite{comm2}, and the independent common scalar cancels from every ratio. With $n$ parts this gives
+$$\operatorname{trdeg}_L L(y_b:b)\ge n-t'.$$
+By taking a generic $K$-linear combination choose a relation $g$ nonzero at all involved parts if any. On them $g_b=y_b c_b$, with $c_b\in L^\times$, and $\overline{g_b}=y_b^{-1}\overline{c_b}$. The $2$ equations from the relation and its conjugate cost at least $2$ degrees if there are at least $3$ nonzero terms. More generally this holds on any $3$ or more of the terms after adjoining all other scales. Indeed the equation linear in the remaining scales defines an irreducible hyperplane, and the reciprocal equation does not vanish identically there. At a generic point where one remaining scale is zero the others can be kept nonzero, giving a genuine pole. This proves the first assertion.
+
+Suppose now at least $5$ parts are involved and $t'=2$. Equality holds in the degree bound. Any $2$ involved scales are algebraically independent over $L$, since at least $3$ terms remain to which the preceding argument applies. The same holds for any $3$ scales when at least $6$ are involved. With exactly $5$ involved, fix any $3$. The $2$ remaining terms have nonzero sum by their pairwise independence over $L$. Their linear equation therefore has a nonzero right side after fixing the $3$, so the reciprocal equation still has a pole at a zero of one scale with the other nonzero. Thus the remaining $2$ are algebraic over the $3$ fixed scales and $L$, proving independence of those $3$ as well. Also the separate ratio fields have additive degrees, since equality forces $\operatorname{trdeg}_K L=\sum_b(d_b-1)$. In particular any $2$ such fields intersect in $K$, by algebraic closedness of $K$.
+
+For a second relation $f$ write $f_b=y_b e_b$ with $e_b\in L$. Differentiate the relations $g,\bar g,f$ over $L$ in the field of the scales. The logarithmic differentials of the $n$ scales have exactly $2$ independent linear dependencies, by separability. The rows $(g_b),(\overline{g_b}),(f_b)$ therefore have rank at most $2$, the sign of the middle row being immaterial. On any $3$ involved indices $i,j,k$ the determinant is identically zero as a Laurent polynomial in their scales. Its coefficient at $y_i y_j/y_k$ is, up to sign,
+$$\overline{c_k}(c_i e_j-c_j e_i).$$
+Thus $f_b/g_b$ is common on the involved parts. It belongs to each separate ratio field and hence to $K$. This proves the second assertion.
+\end{proof}
+
+\begin{samepage}
+\begin{lemma}\label{manyblocks}
+Suppose all parts are internal, the spectral vector has exactly one linear relation $\sum_a\lambda_a z_a=0$ up to multiples, and this relation meets at least $5$ parts. Such a configuration is impossible.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Assign to each cell $(i,k)$ its part $b(i,k)$. Express the cell in its own spectral coordinates and subtract this expression from the original spectral sum. Uniqueness gives numbers $D_{ik}$ satisfying
+$$V_{ia}\overline{V_{ka}}=D_{ik}\lambda_a\qquad(a\text{ outside }b(i,k)).$$
+Let $T$ consist of the sites with $D_{ii}\ne0$. Each row outside $T$ has all its labels in the diagonal part. Such rows must all belong to the same part if present, since any $2$ rows share a label by flatness. Thus $T$ is nonempty. For any set of at most $4$ cells we may use one common nonzero $\lambda_a$ whose part is none of their assigned parts.
+
+Fix $o\in T$. By applying the rule to $(i,i),(o,o)$ we see that $D_{ii}/D_{oo}$ is positive real for $i\in T$. Rescale the relation so $D_{oo}=1$. Comparing $(i,o),(o,i),(o,o)$ gives $D_{oi}=\overline{D_{io}}$. Comparing $(i,k),(i,o),(o,k),(o,o)$ gives $D_{ik}=D_{io}D_{ok}$. Write $w_i=D_{io}$, nonzero on $T$. From each part met by the relation select one label $a$ with $\lambda_a\ne0$. On $T$ put $x_{ia}=V_{ia}/w_i$. Then
+$$x_{ia}\overline{x_{ka}}=\lambda_a$$
+for every selected label except possibly the one in the part assigned to $(i,k)$. In particular each row has at most one exception to $|x_{ia}|^2=\lambda_a$.
+
+There is at most one selected label for which the squared modulus identity fails anywhere. Otherwise take rows with failures at $2$ different labels. Each of these labels satisfies the identity at the other row, so its $\lambda_a$ is positive. For both labels the cross product has the wrong modulus, impossible. Discard the possible exceptional label. On the remaining labels any $2$ rows agree in all but at most one coordinate, by the cross product formula. Relative to one fixed row, all the changes must be in a single coordinate, since changes in different coordinates would give $2$ differences between the changed rows. Discard that coordinate as well. After omitting also the possible part outside $T$, at least $2$ selected columns are nonzero multiples of the same vector $w$ on $T$ and vanish elsewhere, contrary to orthogonality.
+\end{proof}
+
+\begin{samepage}
+\begin{theorem}\label{twentythree}
+The maximum in order $36$ satisfies
+$$21\le d(36)\le23$$
+when we maximize over all common eigenbases and count the scalar direction.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+By Theorem~\ref{minimal23} it remains to exclude $g=u=0$, $\ell=1$, $1\le t\le3$. Thus $h\ge2+2t$ and the sum of the individual costs is $12-t$. All nonempty spectral subsets have the strict half property. Here is one consequence for a part not involved in any relation between the spaces $E_b$. Its spectral contribution agrees with each of its assigned cells and vanishes off them. Indeed subtracting an assigned entry from its spectral expression gives a tuple of the kind considered in Lemma~\ref{coupling}. The component in the uninvolved space must be zero.
+
+Such a part has cost at least $6$. To justify conditioning, consider the equations saying that its spectral sum vanishes off its assigned cells and has the prescribed moduli on them. They are independent of all other spectral values. We can attain the individual degree of this part even after fixing all other values. In detail, project this semialgebraic set of phases onto a transcendence basis chosen from the part. Its projection contains a relatively open subset of the corresponding product of circles, by real cell decomposition over the real part of $K$. Indeed the real and imaginary parts of the chosen phases together have transcendence degree equal to the number of these circles, since conjugation on a circle is inversion. In that open subset choose phases independent over the countable field enlarged by the other spectral values and lift. This preserves flatness and proves the degree assertion. The strict half property and the $12$-label estimate of \cite{comm2} now force the cost to be at least $6$.
+
+For $t=1$ there are at least $4$ parts and by Lemma~\ref{coupling} at least $2$ are uninvolved. Their cost exceeds $11$.
+
+Suppose $j\ge2$. The singleton discrepancies span one line. They have the same support in the sense of active sites by Lemma~\ref{lem:maskrank}. Call it $T$. For $j=2$ we have $|T|\le20$ by Lemma~\ref{rankthreetight}, and for $j=3$ we have $|T|=12$ by Lemma~\ref{rankthreetight}. Their conditional cost is at least $2$. Thus the subcollection of the other parts has degree loss at most $t-2$. At $t=2$ all those parts are uninvolved within the subcollection, since a relation on $2$ scales already costs one degree. At $t=3$ at most $2$ are involved by Lemma~\ref{coupling}.
+
+Off $T^2$ all singleton contributions and masks vanish. Consequently at any site outside $T$ its diagonal equation is a relation within the subcollection alone. Each uninvolved part has linearly independent spectral entries, since the unique spectral relation is nonzero on the singletons by their discrepancy rank. It follows that the site uses labels from just one uninvolved part or only from the involved parts taken together. All sites outside $T$ use the same one of these alternatives, with the same part in the first alternative, since any $2$ sites share a label. Every uninvolved part in the subcollection is internal, because each nonsingleton cell lies in the span of nonsingleton spectral labels by the elimination in \cite{comm2}. Such a part has at least $5$ labels by the cost-$2$ lower bound and strict half property.
+
+For $t=2$ at least $6-j-1$ nonsingleton parts are therefore supported entirely on $T$. Counting also the singleton columns, compression requires $|T|^2/36\ge j+5(5-j)$, impossible for $j=2,3$. At $t=3$ the table requires $j=3$. At least $8-3-2-1=2$ uninvolved nonsingleton parts are supported on the $12$ sites, again impossible.
+
+There remains $t=2$ with $j=0$ or $1$. Every part must be involved. Indeed at most $2-j$ nonsingleton parts fail to be internal by the loss estimate in Theorem~\ref{minimal23}. An uninvolved part would cost at least $6$ and there would be at least $6-j-1-(2-j)=3$ other internal nonsingleton parts, costing at least $2$ each, beyond the total $10$. Thus Lemma~\ref{coupling} gives precisely one dimension of relations between the spaces. If the unique spectral relation were internal to one part, all the other parts would still be involved. We justify below why this case cannot occur.
+
+If a spectral relation is internal, each noninternal part supplies a relation between the spaces whose component at that part is outside its spectral span, while all other components belong to their spectral spans. These tuples are linearly independent for distinct noninternal parts. Thus there is at most one noninternal part. Since $h\ge6$ and the cost is $10$, this forces $j=1$ or exactly $5$ internal parts of cost $2$ and one noninternal part of cost zero. The former is impossible for an internal spectral relation, as the singleton discrepancy requires a relation meeting the singleton. In the latter case none of the cost-$2$ parts has an internal linear relation by the internal-parts argument of Theorem~\ref{minimal23}, and neither does the cost-zero part. This rules out the case.
+
+Hence the spectral relation itself supplies a nonzero tuple. It generates all relations between the spaces, so it meets every part and there can be no noninternal part, by the same assigned-cell argument. Lemma~\ref{manyblocks} gives the final contradiction. The lower bound is the symmetric table construction.
+\end{proof}
+
+The enumeration in Theorem~\ref{minimal23} can also be checked across budgets. In \texttt{profile\_grid.cu} and \texttt{profile\_grid.py} take budget $D=12,13,14$, set $C=D-u$, $0\le u\le D-6$, append $B_7=36$ and retain the same $Q$ and preliminary filters. The totals are $31,739,10012$ respectively. At $12$ the Python comparison also checks equality of the full tuple lists. The $2$ larger totals describe the response of these tests to a change of budget. They are neither existence results nor counts of cases remaining after the geometric exclusions.
+
+\section{Dimensions with 2 omissions}
+
+We return to order $36$. Suppose each active row of the eigenbasis has at most $2$ zeros among the $M$ nonminimal columns under consideration. The estimate in \cite{comm2} leaves open the case of $2$ columns which vanish on exactly the same nonempty set of active rows. The program \texttt{escape36.py} checks the small integer substitutions here and in the following subsection.
+
+We recall the $2$ simultaneous rescalings of \cite{comm2}. Fix all phases outside the list and divide a maximal independent sublist into $2$ colors. In the auxiliary matrices give one color values $nc_a$ and the other $(nc_a)^{-1}$, with independent constants $c_a$. For the first color take the eigenvalues and matrix entries growing at least as fast as $n$. Denote their index sets by $P$ and $E$. For the other color use the inverse matrix and transpose the cell indices. Each such pair $P,E$ is called a cut. With $k$ selected phases of the given color, consider the space
+$$W=\left\{x\in\mathbb C^P:\sum_{a\in P}x_a P_a\text{ vanishes outside }E\right\}.$$
+Its projection onto the $k$ selected coordinates is onto \cite{comm2}. Projecting instead onto the labels visible at $i$ gives the row dimension at $i$, since the nonzero rows $V_{ia}v_a^*$ are orthogonal as $a$ varies. This dimension is bounded by the sum of the cut degrees at the neighbours of $i$ divided by $N$, by the projection and trace argument in \cite{comm2}.
+
+\begin{samepage}
+\begin{lemma}\label{escape36}
+Suppose every active row misses at most $2$ of the $M$ labels. If a row dimension is less than $k$, at least one of the following holds.
+\begin{enumerate}
+\item $2$ selected labels of this color are missed and both their support squares lie in $E$.
+\item The $2$ missed labels have identical supports and occur alone together at the highest level of a new degeneration, with leading matrix supported in $E$. At least one of them is selected in this color, and neither is selected in the other color.
+\end{enumerate}
+If no $2$ labels with the same proper support are selected in this color, the row dimensions are at least $k-1$. This remains true if every such doubly selected pair is excluded from the second alternative.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+We treat the positive cut, reversing the argument for the other. Let the reference magnitude be $n$ and the selected values $nc_a$ as in the simultaneous cut construction of \cite{comm2}. If some magnitude grows faster than $n$, its highest level gives a nonzero vector of $W$ vanishing on all selected coordinates. This vector is visible in the row, since at least one selected label is missed and a highest level cannot consist of one nonminimal label. The row dimension is at least $k-1$, by projection onto the visible selected coordinates. A deficiency therefore requires $2$ missed selected coordinates. Since $\dim W\ge k+1$, the kernel of row projection contains the whole coordinate plane on the $2$ omissions. This gives the first alternative.
+
+Otherwise all spectral values divided by $n$ have finite limits after extraction. Their list is in $W$, extending by zero. If the row dimension is less than $k$, its visible limits have degree less than $k$ over the fixed field. Some missed selected limit is transcendental over the field of the visible limits. In the rescaled closure of \cite{comm2} record all the spectral values multiplied by the parameter $t$, and impose on the slice $t=0$ the visible limits, zero limits on all opposite selected labels, and zero limits on $tU$ outside $E$. These conditions hold at the given limit. By elimination the projection onto that missing coordinate is a constructible subset of the complex line. It cannot be finite, since the finite exceptional points are algebraic over the field of the prescribed limits. It therefore contains all but finitely many complex numbers. Take this coordinate tending to infinity and approximate the points by actual graph points with $|t|$ tending to zero, with errors tending to zero in every recorded coordinate. Only the missed labels can now grow faster than $1/|t|$. The highest level requires both by nonminimality, and the same local uniqueness argument gives them identical supports. Its matrix vanishes off $E$. Finally if just one selected label is missed, projection already gives dimension at least $k-1$.
+\end{proof}
+
+At $N=36$ with the strict half property, the second alternative requires a support of size at most $20$. Indeed if its size $h$ exceeds $12$, the rank-$2$ argument of \cite{comm2} on this support gives a proportionality class of size $n>h/2$ with zero square and both full strips to its complement of size $r=h-n$. To recall the count, there are $h^2-72>h^2/2$ zeros, and any class can vanish against only one class. The largest class must vanish against itself, since otherwise there are at most $2nr$ zeros. Thus $nr\le36$, and $r\ge2$ by the row count and integrality of the $2$ positive weights. Hence $h\le20$.
+
+\begin{samepage}
+\begin{theorem}\label{two36}
+At order $36$ any set of $M$ nonminimal labels with at most $2$ omissions per active row has conditional degree at most $\lfloor M/2\rfloor$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Take a least violation by inclusion. By minimality and the estimates in \cite{comm2} for $12$ labels and for $13$ labels with at most $2$ omissions we obtain odd $M\ge15$, degree $(M+1)/2$, and the strict half property. For $q$ active sites we have $q^2\ge36M$. Call $2$ labels a pair here only if their supports are identical of size at most $20$. Let $p$ be the number of pairs. These are disjoint, and each pair is missed on at least $q-20$ sites disjoint from those missing any other pair. In particular $p(q-20)\le q$.
+
+We may omit from our basis the endpoints of any $2$ disjoint edges, an edge meaning $2$ labels missed together. Indeed after fixing the rest, at a row missing the first edge both labels of the other are visible. Neither one nor $2$ can move there by the one- and $2$-label exclusions of \cite{comm2}. The first edge then has no movement either. The same argument works for omitting just one edge. If $p>0$, retain the smallest pair in order of support size, omit the next $\min(2,p-1)$ pairs, and include both retained labels in a basis, possible by independence of any $2$. Split the retained pair between the colors. Additional complete pairs in the basis will also be split, and lone members of any remaining pairs will be blue.
+
+Suppose $M=4l+1$. Here $l\ge4$, $q\ge25$ and $p\le5$. Choose $l$ red labels and $l+1$ blue. A pair cannot give the second alternative of Lemma~\ref{escape36} in red, and a larger repeated support cannot give it in either color. Both sides therefore have row dimensions at least $l-1,l$ respectively. If the red dimensions are all at least $l$, the balanced $2$-color bound of \cite{comm2} applied to these row bounds excludes $M=4l+1$. Otherwise $2$ red support squares lie in the red cut. This cut has size at most $(2l+1)36$, by the count there for $4l+1$ labels using just the $2$ row bounds.
+
+Here are details ensuring that the $2$ red squares cannot occur. Put $H=\lfloor6\sqrt{2l+1}\rfloor$. The number of labels of support at most $H$ outside the $p$ pairs is at most
+$$\left\lfloor\frac{2q-2p(q-20)}{q-H}\right\rfloor.$$
+For $p=0,1,2,3,4,5$ the bounds are respectively $7,5,4,2,1,0$, by substitution of $4\le l\le8$ and $6\sqrt{4l+1}\le q\le36$. For $p=0$ choose $l-1$ independent labels with larger supports by the strict half property, and add one red label. For $1\le p\le3$, start with the retained pair and the labels of size greater than $H$ outside all pairs. This set has at least $4l-5$ labels, hence degree at least $2l-2$. We can include the retained pair and $l-2$ further independent labels of the latter kind. Make these further labels red and add one more red outside the retained pair in an extension to a basis avoiding the omitted pairs. For $p\ge4$ at most $2$ pairs beyond the first $3$ remain, so the prescribed splitting and blue choices fit in the basis coloring, with at most one short label outside all pairs. In all cases $2$ red labels missed together cannot both have support size at most $H$, since any site missing a paired label misses its mate as well.
+
+Now let $M=4l-1$ and use $l$ labels of each color. First suppose $p\le3$. Only the retained pair, if present, can occur in the basis among the $p$ pairs. Thus only the first alternative of Lemma~\ref{escape36} is possible. Each side has row dimensions at least $l-1$. Both colors cannot be deficient. Indeed then $2$ support squares on each side would be disjoint across colors. Each site must see both labels of exactly one side, by the omission bound. This would give $2$ pairs of repeated supports partitioning the sites, one of size at most $q/2\le18$, contrary to the coloring. Thus exactly one color is deficient by the $2$-color bound of \cite{comm2}. The same proof with row bounds $l-1,l$ gives at least $2l$ labels on the full side and at least $2l-1$ on the other. So $2$ labels of the deficient color have squares with union of size at most $(2l-1)36<q^2/2$.
+
+When $p=0$, this is precisely the last counting argument in the $2$-omission theorem of \cite{comm2}. We recall it since large repeated supports are allowed here. At most $6$ labels have size below $q/\sqrt2$. If the others have rank at least $2l-2$, extend their independent selection with at most one short label in each color. Otherwise there are exactly $6$ short labels by the strict half property, and the other $4l-7$ have rank $2l-3$. Over the latter labels the short list has rank $3$, and at most one label of rank zero since adjoining $2$ increases the rank by strict half. There are at least $5$ independent pairs, by taking a basis of $3$ and pairing each of $2$ more labels of positive rank with some basis element. For $2$ short labels with relative sizes $x,y$ we have $x+y\ge4(1-1/\sqrt2)>7/6$ by counting omissions of the $4$ others. If their squares have union smaller than $q^2/2$, the proportion of sites missing both is greater than
+$$1-x-y+\sqrt{\frac{(x+y)^2}{2}-\frac{1}{2}}>\frac{1}{4}.$$
+At most $3$ pairs can have this property. Put an independent pair without it in one color, extending by a third short label in the other, which gives the contradiction.
+
+For $1\le p\le3$ use the same displayed omission count with $H=\lfloor6\sqrt{2l-1}\rfloor$ and $6\sqrt{4l-1}\le q\le36$. The bounds for $p=1,2,3$ are $4,3,2$. When at most $2$ short labels outside the pairs occur, split them if both are selected. For $p=1$ start with the retained pair and all labels of size greater than $H$ outside it. This set has rank at least $2l-2$ by strict half, so we can extend the pair to a basis with at most $2$ short labels outside the pair. For $p=2$ and $3$ short labels outside the pairs, either no $2$ of the $3$ are missed together, or we omit such an edge as well as the second pair when choosing the basis. In every case the required $2$ squares are impossible.
+
+It remains to consider $p\ge4$. This requires $l=4$, $24\le q\le26$ and $p\le6$. At most $p-3\le3$ pairs occur besides the retained and omitted ones. Split every complete pair and put any lone members in blue as agreed. There are at most $2$ labels of support size at most $18$ outside the pairs by the omission count. Separate them in the coloring if both occur. This is possible since for $p\ge5$ there is at most one, while for $p=4$ at most $2$ blue places are prescribed. Both row dimensions are at least $3$ by Lemma~\ref{escape36}. The red side cannot be deficient, since then it would contain $2$ red support squares, each of size at most $9\cdot36$ by the $6$-label lower bound on the opposite side. Such labels cannot be missed together. Hence the blue side has a deficiency.
+
+Let $a,b$ be the minimum blue and red cell counts and $B,R$ the numbers of labels in the respective cuts. Then $a+b\le q$ and $B+R\le15$. With row bounds $3$ and $4$ the trace inequalities of \cite{comm2} give
+$$a(q-b)\ge108,\qquad b(q-a)\ge144,$$
+and for the numbers of labels they give
+$$36(B-3)\ge a(q-a),\qquad 36(R-4)\ge b(q-b).$$
+If $b<a$, both right hand sides in the second line exceed $b(q-a)\ge144$, giving $B+R\ge17$. Hence $a\le b$. For $a<b$ both exceed $a(q-b)\ge108$, and for $a=b$ both are at least $144$. In either case $B\ge7$ and $R\ge8$, so $B=7$ and $R=8$. In particular $aq\le252$ and $bq\le288$.
+
+$2$ blue support squares would now each have at most $252$ cells, again impossible by the coloring. Thus the second alternative of Lemma~\ref{escape36} holds for a pair other than the $3$ smallest.
+
+For $q=24,25,26$ we have respectively $a\ge8,7,6$. Indeed $q\le26$ gives $b\ge6$, hence $q-b\le20$ and $a\ge6$. This gives $b\ge8$, whence $a\ge7$ for $q\le25$. At $q=24$ we get successively $b\ge9$ and $a\ge8$.
+
+Suppose the support of the leading pair has size $h=n+r>12$, so $2\le r<n$ and $nr\le36$. For $3\le r\le5$ we have $h\le r+36/r\le15$. For $r=2$, the $2$ full blue strips described after Lemma~\ref{escape36} exclude all $n$ opposite sites from the red neighbours of each of the $2$ sites. The latter have red counts at most $q-n$, and all other sites have red counts at most $q-a$. The red trace bound therefore gives
+$$144\le(q-h)(q-a)+2(q-n)=(q-h)(q-a+2)+4.$$
+Thus $q-h\ge8,7,7$ respectively, giving $h\le16,18,19$. These bounds also hold for $h\le12$. Since the leading pair is outside the $3$ smallest, at least $4$ pairs each miss at least $7$ sites. Their missed sets are disjoint, forcing $q\ge28$, a contradiction.
+\end{proof}
+
+\subsection*{A linear relation forced by 3 moving labels}
+
+\begin{samepage}
+\begin{lemma}\label{orthocenter}
+Suppose exactly $3$ nonminimal phases move after conditioning, pairwise independent over the original field. Then the full spectral list has a linear relation over the original field with nonzero coefficients on all $3$. The other coefficients come from one linear functional on the frozen matrix. In particular if a fixed exterior contribution is already grouped, there is a linear relation on the remaining list with that grouped coordinate included.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Use the conclusion and proof of the $3$-label classification in \cite{comm2}. In its notation the $3$ columns are $a,xa,ya$ on their common support of size $2\sqrt N$, with $x,y$ independent signs, and $e=xya$. Write $R$ for the frozen sum, $D=e^*Re$, and $A,B,C$ for the phases on the $3$ columns. We recall why $R_{ij}=D e_i\overline{e_j}$ on $3$ of the $4$ classes of cells indexed by the products $x_i x_j,y_i y_j$. On the first leading pair support we have $R_{ij}=-D_c c_i\overline{c_j}$ with $c=ya$ and $x_i x_j$ fixed. Compression to the span of the $4$ sign vectors preserves the restriction to this support and gives $D ee^*$ for the compression of $R$. Since $c$ is already in the span, the identity follows there. The other leading pair gives the same identity for one fixed value of $y_i y_j$. All $3$ classes of cells lie outside any restored minimal squares.
+
+Hence $3$ of the $4$ forms
+$$A+u B+v C+uv D,\qquad u,v\in\{1,-1\},$$
+have modulus $2$. Change signs of $B,C$ and correspondingly $D$ to put the exceptional pair at $(1,1)$. Comparing the squared moduli on the other $3$ pairs gives
+$$\operatorname{Re}\left((A-D)\overline{(B-C)}\right)=
+\operatorname{Re}\left((B-D)\overline{(A-C)}\right)=0.$$
+In the complex plane these equations say that $D$ is on the altitude from $A$ to $BC$ and on the altitude from $B$ to $AC$. The $3$ unit numbers $A,B,C$ are distinct by pairwise independence, hence noncollinear. Thus $D$ is the orthocenter of their triangle. Their solution is $D=A+B+C$, since $\operatorname{Re}\left((B+C)\overline{(B-C)}\right)=0$ and likewise for $A,C$. Undoing the signs proves the claim, since $D$ is a linear combination of the frozen phases with coefficients over the original field.
+\end{proof}
+
+\begin{samepage}
+\begin{theorem}\label{independent22}
+In order $36$ a linearly independent spectral list over the field of the eigenbasis has degree at most $22$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Suppose the degree is $23$, the only case left by Theorem~\ref{twentythree}. Scaling by a fresh common phase preserves linear independence and cannot increase the degree by the same upper bound. Any $2$ scaled phases are algebraically independent, since their quotient is transcendental and the fresh scalar is independent. There is no minimal column. Indeed the vanishing on its square of the sum of all other terms gives a nonzero relation on a diagonal cell. For any collection of rows let $b$ be the number of labels in their union and $c$ their deficit over the original field. As in Theorem~\ref{minimal23}, $b\le3c+1$. On the complement of size $36-b$ the conditional deficit is at least
+$$Q_*(36-b),\qquad Q_*(j)=\left|\{v\in\{1,2,3,5,8,11\}:v\le j\}\right|.$$
+Indeed we now have the $3$-label bound by Lemma~\ref{orthocenter}, and for $8$ labels use the $8$-label estimate of \cite{comm2} since $8\cdot36$ is not a square. The other bounds are those of Theorem~\ref{minimal23}. Thus $b\le3(13-Q_*(36-b))+1$, giving $b\le22$ or $b\ge34$. Choose a maximal union of size at most $22$, allowing the empty union. After adjoining its labels every active row misses at most $2$ remaining labels, since adjoining that row to the collection would increase the union to at least $34$. Theorem~\ref{two36} now gives
+$$13\ge c+\frac{36-b}{2}\ge \frac{b-1}{3}+\frac{36-b}{2}\ge14,$$
+a contradiction.
+\end{proof}
+
+\begin{samepage}
+\begin{proposition}\label{triple22}
+In order $36$ suppose the spectral list has exactly one linear relation up to multiples. If some $3$ phases have positive conditional degree after all others are fixed, the total degree is at most $22$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Suppose the degree is $23$ and scale afresh as before. The positive conditional degree persists, since we may first adjoin the fresh scalar as well as the old complementary phases. There is no minimal column. Indeed on its square the compressed projections of the other columns span at least $5$ dimensions, as their sum is a projection of rank $5$. This gives at least $5$ independent relations.
+
+The $3$ phases in question must all move, by the one- and $2$-label exclusions. Use Lemma~\ref{orthocenter} with its notation and denote the common $12$-site support by $T$. For each complementary column $v_b$ put $w_b=|e^*v_b|^2$, so that $D=\sum_b w_b z_b$ and $\sum_b w_b=1$. The complementary phases are linearly independent, by uniqueness of the relation. Consequently on the $3$ classes of cells of that proof
+$$(P_b)_{ij}=w_b e_i\overline{e_j}$$
+coefficient by coefficient. The exceptional class has to be the class $(1,1)$ of equal sign pairs. Otherwise summing over $b$ on a diagonal cell would give $1-3/12=1/12$. Thus $A+B+C=D$ without sign changes. When $w_b>0$, restriction of $v_b$ to $T$ is a multiple of $e$. Indeed its coordinate ratios to $e$ have product, conjugating the second factor, equal to $w_b$ between distinct classes of sites. Comparison with a third class proves constancy. When $w_b=0$, the restriction is supported in at most one of the $4$ classes and orthogonal to the restriction of $a$ there.
+
+Consider any collection of rows meeting $T$, meaning that at least one selected row belongs to $T$. Delete the $3$ phases from this row calculation and erase the cells between different classes of $T$. They are copies of the $3$ deleted phases up to fixed factors, by $A+B+C=D$. On the retained cells the entries are linear combinations of the complementary phases. Outside $T^2$ their coefficients are unchanged. For $i\in T$ on the $3$ sites in its own class, the new coefficient at $b$ is
+$$(P_b)_{ij}+w_b a_i\overline{a_j}.$$
+In particular every visible complementary label still has nonzero diagonal coefficient. In every selected row the new coefficient vectors over the retained cells are orthogonal, with their original squared norms $|V_{ib}|^2$. Indeed for $i\in T$, on columns with $w_b>0$ the common direction on $T$ is restricted to the class of $i$ and doubled, preserving all inner products. The remaining columns are unchanged on this class and orthogonal to that direction there, and have zero coefficients in row $i$ on the erased cells.
+
+The row product and determinant arguments of \cite{comm2} apply to these shortened rows. For precision, the identity summing the normalized physical coordinates in its proof uses only orthogonality of the coefficient vectors, their squared norms, and modulus $1/6$ on the retained cells. The product inequality uses only their linear expressions. An internal part exhausts its own row norm on its assigned cells by the same count, so by linear independence any row seeing this part sees only it among the remaining labels, using the nonzero diagonal coefficients. Every $2$ selected rows share a complementary label, by flatness if at least one is outside $T$, and by the existence of a positive $w_b$ otherwise. Thus at most one internal part occurs.
+
+Let $b$ denote the size of the original union of labels of the selected rows and $c$ its deficit. The retained $b-3$ labels have deficit at most $c-2$, since the $3$ deleted phases have degree at most one over them. Indeed all positive $w_b$ occur in every row on $T$, so their weighted sum is fixed, and solving for one phase and imposing its modulus on the other $2$ gives a nonzero equation by the mixed term. Applying the product bound with at most one internal part gives
+$$b-3\le3(c-2)+1,\qquad b\le3c-2.$$
+We have $c\le13-Q(36-b)$ with $Q$ as in Theorem~\ref{minimal23}, sharpening the jump at $9$ to $8$ by the $8$-label estimate in \cite{comm2}. Substitution gives $b\le19$ or $b=36$.
+
+Some row of $T$ misses a label, since the restrictions to $T$ of the full eigenbasis have rank $12$, while the $3$ original columns and those with positive $w_b$ have restriction rank $4$. A nonzero restriction with $w_b=0$ misses $3$ classes. Starting with such a row, take a maximal union of size at most $19$. After adjoining it, every active row sees all remaining labels. The $2$-color bound of \cite{comm2} gives
+$$13\ge c+\frac{36-b}{2}\ge \frac{b+2}{3}+\frac{36-b}{2}>13,$$
+the contradiction.
+\end{proof}
+
+\begin{samepage}
+\begin{theorem}\label{real36}
+Suppose an order $36$ list of degree $23$ has a unique linear relation up to multiples. The relation has real coefficients after normalization and their sum is nonzero. More precisely, write $\lambda_a$ for the coefficients after normalizing their sum to $1$. Then either $\lambda_a\ge0$ for every $a$, or at least $4$ distinct phases occur, up to constant multiples over the original field, in physical cells, and the corresponding coefficients of the relation are nonzero.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Again scale afresh so that any $2$ spectral phases are algebraically independent. There are no minimal columns. By Proposition~\ref{triple22} we have the conditional lower bound $Q_*$ of Theorem~\ref{independent22} on every complementary set.
+
+There must be some collection of physical rows whose union has size $b\le33$ and deficit $c$ with $b\ge3c+2$. Otherwise the substitution and maximal union argument of Theorem~\ref{independent22} would apply unchanged, since the bound for sizes at least $34$ is not used. Fix such a collection. In particular $c\le10$. Its spectral list is linearly dependent by the diagonal argument for independent lists. Hence the support of the unique relation is contained in this union. Write $\lambda$ for its coefficient vector and $\Lambda=\sum_a\lambda_a$.
+
+Use the product partition on these rows, with $h$ parts, loss $t$ and $j$ singleton labels. Thus $h\ge4+2t$. If $t=0$ all parts are internal by the row product lemma of \cite{comm2} and each part contributes zero off its assigned cells. Indeed the separate fields have additive degrees and on each cell subtraction of the assigned expression gives a sum of elements of these fields equal to zero. Each term is therefore constant, and the common fresh scaling makes each zero. Some row must see $2$ different parts, since all rows share a label pairwise. At its diagonal cell a nonempty sum with strictly positive coefficients vanishes. Extending by zero and dividing by the sum of the coefficients gives the unique normalized relation, with $\lambda_a\ge0$ for every $a$.
+
+Suppose $t\ge1$. Denote the singleton set by $J$. For every $a\in J$, some cell in the collection is of the form $y z_a$ with $y\in K$, $|y|=1/6$, and $\lambda_a\ne0$. Indeed at a row seeing $a$ its assigned cells have this form and their number is $36|V_{ia}|^2$. If $\lambda_a=0$, the coefficient at $a$ agrees with $y$ there, already exhausting the entire squared row norm of this spectral term. It vanishes at all other cells of the row, which forces minimality by the support bound of \cite{comm2}.
+
+If $j=1$ put $p'=1$, if $j=0$ put $p'=0$, and otherwise put $p'=2$. The conditional deficit of $J$ over the complementary labels in the collection is at least $p'$. For $2$ or more labels, fix all but $2$ and use the relation and its conjugate. Indeed we are left with $\alpha z_a+\beta z_b=c$ with $\alpha,\beta\ne0$ and $c\ne0$ by pairwise independence. The point $\alpha z_a$ lies on the circles of centers $0,c$ and radii $|\alpha|,|\beta|$. There are at most $2$ possibilities, both algebraic over the enlarged field. Thus the loss on the complementary parts is at most $t-p'$. Every cell in such a part belongs to the linear span of the complementary labels. Here is the row version of the elimination. In each row restrict to the visible singleton labels, and let $F,Y$ have columns the corresponding coefficient vectors and their assigned copies divided by $\sqrt{p_{ia}}$, as in Lemma~\ref{lem:dichotomy}. Both are isometries. The rows of $I-Y^*F$, with weights $\sqrt{p_{ia}}$ restored, are restrictions of relations, by taking inner products with the copies. Their row space after restoring weights is that of $F-Y$ with the same weights restored, by equality of the kernels before weighting. At a site assigned outside the singleton set the spectral coefficients on $J$ are such a row, with zeros inserted at the invisible labels. Subtract the corresponding full relation to eliminate them. The determinant bound of \cite{comm2} now applies to the complementary parts.
+
+An internal nonsingleton costs at least $2$ as before. Consequently
+$$4+2t\le h\le j+t-p'+\left\lfloor\frac{c-t}{2}\right\rfloor.$$
+With $c\le10$ and $t\ge\max(1,p')$ this gives $j\ge4$.
+
+At any selected row seeing a singleton, all $j$ are visible. Indeed the weighted discrepancy rows just used are multiples of $\lambda|_J$, nonzero as a family by nonminimality, and every coordinate of $\lambda|_J$ is nonzero. In that row all but at most one of the singleton labels have copies off the diagonal. For such a copy $(i,k)$ of $z_a$, comparison of the spectral coefficients gives
+$$V_{ib}\overline{V_{kb}}=y\mathbf{1}_{b=a}+D\lambda_b.$$
+Summation over $b$ gives $y+D\Lambda=0$, so $\Lambda\ne0$. Normalize it to one. At the transposed cell the coefficient vector is conjugated. Hence with $Z=\sum_b\overline{\lambda_b}z_b$ we have $|z_a-Z|=1$. This holds for at least $3$ distinct points $z_a$ of the unit circle, forcing $Z=0$. By uniqueness and normalization $\lambda=\bar\lambda$, as claimed.
+\end{proof}
+
+In particular the $2$-omission hypothesis of Theorem~\ref{two36} can fail in a $13$-label violation in this order only in a tightly specified way. By the exclusions of minimum row sizes $7$, $9$ and $10$ in \cite{comm2}, the minimum active row size must be $6$. In such a row the $7$ omitted labels have union of supports of size at least $20$ by the analysis of rows of size $6$ there. The diagonal belongs to one of the $6$ groups, and the corresponding coefficient of the row relation differs from its squared weight by $1/6$ in absolute value. This isolates a conditional obstruction and does not by itself identify the global maximum.
+
+\begin{samepage}
+\begin{question}
+Can the upper bound in order $36$ be reduced to $21$? In particular, what more can be deduced about rows at which the trace bound is missed by just one?
+\end{question}
+\end{samepage}
+
+\section{Computational checks}
+
+The programs and reference outputs are available on the authors' GitHub pages and on Zenodo. From \texttt{code3-5-6} run \texttt{python3 check.py} with Python 3.10 or later and assertions enabled. The CPU checks require only the standard library. The \texttt{README.md} gives separate CUDA instructions.
+
+For the calculation at order $25$, \texttt{row\_cuts.py} checks the $2$ finite maxima in Lemma~\ref{lem:aggregate}. The programs \texttt{minimal\_cases.py} and \texttt{row\_cases.py} also record the integer tests with weaker bounds, before using the full conditional estimate. The program \texttt{bounds25.py} checks the stronger inequalities in Sections 4-6 and the final bound on the union of sparse rows. The proof of Theorem~\ref{thm:twentyfive} does not use a numerical rank decision.
+\subsection*{The 3 bases}
+Here is an independent verification of Proposition~\ref{prop:three25}. For spectral projections $P_a$ at the indicated point with eigenvalues $z_a$, vary $z_a$ to $z_a e^{itx_a}$. The first derivative of each squared entry modulus is linear in the real numbers $x_a$. To compute its rank, index the rows by entries $(i,j)$, the columns by eigenvalues, and put
+$$C_{ij,a}=z_a(P_a)_{ij}\,5\overline{(U_*)_{ij}} -\overline{z_a(P_a)_{ij}}\,5(U_*)_{ij}.$$
+Here $i,j$ denote full physical indices. The derivative of the squared modulus is the corresponding linear form times $\mathrm i/5$. Entries belong to $\mathbb Q(w)$ and involve only denominators invertible modulo $101$ and $151$, since the normalizations enter through squared norms. Specialize $w$ to $36$ modulo $101$ and to $8$ modulo $151$, in each case of order $5$. Conjugation is performed by reversing exponents before specialization. The elimination in \texttt{phase25.py} gives the ranks
+$$\begin{array}{c|rrr}
+&\text{(I)}&\text{(II)}&\text{(III)}\\ \hline
+101 &14&21&22\\
+151 &14&21&22
+\end{array}$$
+To reproduce the calculation, for each unnormalized eigenvector $v$ use $v_i\bar v_j/\sum_k v_k\bar v_k$ in the formula, scanning the physical cells in lexicographic order. For each spectral column take the first unused row with nonzero entry after the preceding eliminations, normalize the pivot and clear the column. The $2$ saved kernel tables record the reduced systems. Any one nonzero minor remains a certificate of nonvanishing in characteristic zero. The displayed ranks attain the upper limits supplied by the independent component phases. Thus the kernel is exactly the span of the component indicators, proving the local upper bounds for every $J$.
+For Proposition~\ref{prop:three25}, \texttt{phase25.py} constructs the $3$ Jacobians and checks the resulting kernel bases. The CUDA program \texttt{subsets25.cu} ran the full subset test on an NVIDIA GeForce RTX 3050 6GB Laptop GPU. The CPU program \texttt{check25.py} checks every bin of \texttt{gpu25.txt} by the component-size formula. The proof in Section 2 gives the dimensions without computing a minor.
+
+\subsection*{The counts at order 36}
+For the comparison in Section 9 the archived run of \texttt{budgets.cu} used CUDA 12.9 on an NVIDIA GeForce RTX 3050 Laptop GPU. Run \texttt{budgets.py} to compare all $35$ bins of \texttt{budgets.txt}. The programs \texttt{order36.py} and \texttt{rank\_profiles.py} check stages of the same count with coarser inequalities. They use upper bounds supplied as inputs.
+
+For Theorem~\ref{minimal23}, \texttt{equality36.py} checks the deficits $6$ through $12$ and writes the $31$ rows of \texttt{equality36.txt} to standard output. The program \texttt{profile\_grid.py} runs the tests in a different order and compares the lists. The program \texttt{equality36.py} also checks the $23$ projections in the table. This verifies the integer reduction. The geometric exclusions and the proof involving linear relations are separate arguments.
+Run \texttt{python3 escape36.py} for the integer substitutions in the $2$-omission and spectral relation arguments, including the case $a=b$. Run \texttt{python3 profile\_grid.py} for a comparison with the $168$ entries of \texttt{profile\_grid.txt}, generated by \texttt{profile\_grid.cu} with CUDA 12.9. The program \texttt{check.py} runs the comparisons on the CPU.
+
+\begingroup\small
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+
+\bibitem{fourdef} T. Banica, The defect of generalized Fourier matrices, \emph{Linear Algebra Appl.} \textbf{438} (2013), 3667-3688.
+
+\bibitem{comm1} T. Banica and S. Pineda Montoya, Commuting families of Hadamard matrices 1: affine dimension, preprint (2026).
+
+\bibitem{comm2} T. Banica and S. Pineda Montoya, Commuting families of Hadamard matrices 2: dimension bounds, preprint (2026).
+
+\bibitem{higher} N. Barros e S\'a and I. Bengtsson, Families of complex Hadamard matrices, \emph{Linear Algebra Appl.} \textbf{438} (2013), 2929-2957, \href{https://doi.org/10.1016/j.laa.2012.10.029}{doi:10.1016/j.laa.2012.10.029}.
+
+\bibitem{bs} G. Bj\"orck and B. Saffari, New classes of finite unimodular sequences with unimodular Fourier transforms. Circulant Hadamard matrices with complex entries, \emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{320} (1995), 319-324.
+
+\bibitem{dit} P. Di\c t\u a, Some results on the parametrization of complex Hadamard matrices, \emph{J. Phys. A} \textbf{37} (2004), 5355-5374.
+
+\bibitem{hn} S. Hopkins and R. Nicoara, A finiteness result for complex Hadamard matrices in maximal abelian self-adjoint subalgebras of $M_n(\mathbb C)$, \emph{Electron. J. Linear Algebra} \textbf{42} (2026), 21-26.
+
+\bibitem{mz} D. Mirandola and G. Z\'emor, Critical pairs for the Product Singleton Bound, \href{https://arxiv.org/abs/1501.06419}{arXiv:1501.06419} (2015).
+
+\bibitem{nw} R. Nicoara and J. White, Analytic deformations of group commuting squares and complex Hadamard matrices, \emph{J. Funct. Anal.} \textbf{272} (2017), 3486-3505.
+
+\bibitem{defect} W. Tadej and K. \.Zyczkowski, Defect of a unitary matrix, \emph{Linear Algebra Appl.} \textbf{429} (2008), 447-481, \href{https://doi.org/10.1016/j.laa.2008.02.036}{doi:10.1016/j.laa.2008.02.036}.
+
+\bibitem{vojta} P. Vojta, Integral points on subvarieties of semiabelian varieties, II, \emph{Amer. J. Math.} \textbf{121} (1999), 283-313, \href{https://arxiv.org/abs/math/9808055}{arXiv:math/9808055}.
+
+\end{thebibliography}
+
+\endgroup
+
+\medskip
+\noindent TB: Researcher, Cergy. \href{https://github.com/teobanica}{github.com/teobanica}, \href{mailto:teo.banica@gmail.com}{teo.banica@gmail.com}\\
+SPM: Researcher, Medellin. \href{https://github.com/sapinedamo}{github.com/sapinedamo}, \href{mailto:sapinedamoscience@gmail.com}{sapinedamoscience@gmail.com}
+\end{document}

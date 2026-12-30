@@ -1,0 +1,10 @@
+deletion 0 0 excluded rows (r, c, singleton minimum or None) [(11, 3, 8), (12, 3, 9), (13, 3, 10), (14, 3, 11), (15, 4, 8), (16, 4, 9), (17, 4, 10), (18, 5, 8), (19, 5, 9), (20, 5, 10), (21, 6, 7), (22, 6, 8), (23, 7, 6)]
+last cases (r, M, d) [(8, 17, 10), (9, 16, 10), (10, 15, 9)]
+deletion 1 2 excluded rows (r, c, singleton minimum or None) [(9, 2, 9), (10, 2, 10), (11, 2, 11), (12, 2, 12), (13, 3, 10), (14, 3, 11), (15, 3, 12), (16, 4, 9), (17, 4, 10), (18, 4, 11), (19, 5, 9), (20, 5, 10), (21, 6, 7)]
+last cases (r, M, d) [(7, 16, 10), (8, 15, 9)]
+deletion 2 3 excluded rows (r, c, singleton minimum or None) [(12, 2, None), (13, 2, None), (14, 2, None), (15, 3, None), (16, 3, None), (17, 3, None), (18, 4, None), (19, 4, None), (20, 5, None)]
+deletion 2 4 excluded rows (r, c, singleton minimum or None) [(11, 2, None), (12, 2, None), (13, 2, None), (14, 3, None), (15, 3, None), (16, 3, None), (17, 4, None), (18, 4, None), (19, 5, None)]
+deletion 3 4 excluded rows (r, c, singleton minimum or None) [(14, 2, None), (15, 2, None), (16, 2, None), (17, 3, None), (18, 3, None), (19, 4, None)]
+deletion 3 5 excluded rows (r, c, singleton minimum or None) [(13, 2, None), (14, 2, None), (15, 2, None), (16, 3, None), (17, 3, None), (18, 4, None)]
+deletion 3 6 excluded rows (r, c, singleton minimum or None) [(12, 2, None), (13, 2, None), (14, 2, None), (15, 3, None), (16, 3, None), (17, 4, None)]
+PASS. All final pairs occur in row_cuts.py.

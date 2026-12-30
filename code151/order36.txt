@@ -1,0 +1,7 @@
+Deficit 10: 1250 tests and no survivors
+Deficit 11: 1970 tests with the coarser inequalities
+g u a ell r C
+0 0 0 0 0 11
+0 0 0 1 0 11
+0 1 1 0 0 10
+0 1 2 0 0 10
